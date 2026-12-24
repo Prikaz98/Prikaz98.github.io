@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan Prikaznov · Backend engineering portfolio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1080px;padding:0 5% 4rem;background:#fbf1d3;color:#292b26;font:17px/1.55 system-ui,sans-serif}
+a{color:#075953;text-underline-offset:4px}
+a:hover{color:#973311}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap}
+header,footer{padding:1.3rem 0;font:600 15px monospace}
+header{border-bottom:1px solid #93896c}
+h1,h2,h3{line-height:1.1;margin:.4em 0;letter-spacing:-.035em}
+h1{font:normal clamp(40px,6.3vw,76px)/1.05 Georgia,serif;letter-spacing:-.045em}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:22px}
+p{max-width:69ch;margin:.7em 0 1.2em}
+small{font:600 13px/1.6 monospace;letter-spacing:.09em;text-transform:uppercase;color:#953e20}
+section{padding:2.6rem 0;border-bottom:1px solid #93896c}
+.intro{padding:3.5rem 0 2rem}
+.intro p{font-size:20px;max-width:59ch}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2.4rem}
+.demo{margin:1.6rem 0;background:#222d2b;color:#fff4d6;padding:clamp(14px,3vw,30px);border-radius:10px}
+.demo small{color:#efbb76}
+fieldset{border:0;padding:0;margin:1rem 0;display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+label{cursor:pointer;padding:.5rem .8rem;border:1px solid #879792;border-radius:6px;font-size:15px}
+label:has(:checked){background:#ffe4a0;color:#222d2b}
+input{accent-color:#146056}
+table{font:16px/1.6 monospace;width:100%;border-collapse:collapse;text-align:left}
+td,th{border-bottom:1px solid #52635e;padding:.7rem 0}
+th{font-size:.85em;color:#c6d5cd}
+td:last-child,th:last-child{text-align:right}
+#result{color:#90e2c6}
+.demo p{margin-bottom:0}
+details{margin:1em 0}
+summary{cursor:pointer;font-weight:600}
+@media(max-width:640px){.grid{grid-template-columns:1fr}table{font-size:13px}nav{gap:1rem}.intro{padding-top:2rem}}
+</style>
+</head>
+<body>
+<header><strong>Ivan Prikaznov</strong><nav><a href="#lab">Java lab</a><a href="https://prikaz98.github.io/Prikaznov%20CV.html">CV</a><a href="https://github.com/Prikaz98">GitHub ↗</a></nav></header>
+<main>
+<section class="intro">
+<small>Senior backend engineer · Novi Sad, Serbia</small>
+<h1>Payment systems<br>and developer tools</h1>
+<p>I build distributed services in Scala and Java. My work spans utility billing, multichain transactions and tools that help developers inspect APIs.</p>
+</section>
+<section id="lab">
+<small>01 / Portfolio exercise · Java 17 · AI-assisted development</small>
+<h2>What happens when a payment arrives twice?</h2>
+<p>A consumer records a €25 payment. The sender gets no response and tries again. How should the consumer distinguish a harmless retry from a conflicting event?</p>
+<div class="demo">
+<small>Replay a test case · Synthetic data</small>
+<fieldset><legend>Choose the second delivery</legend>
+<label><input type="radio" name="event" value="0" checked> Exact retry</label>
+<label><input type="radio" name="event" value="1"> Changed amount</label>
+<label><input type="radio" name="event" value="2"> New ID</label>
+</fieldset>
+<table><thead><tr><th>ID</th><th>Amount</th><th>Decision</th><th>Total</th></tr></thead>
+<tbody><tr><td>A</td><td>€25</td><td>Accepted</td><td>€25</td></tr>
+<tr><td id="eventId">A</td><td id="amount">€25</td><td id="result">Duplicate</td><td id="total">€25</td></tr></tbody></table>
+<p aria-live="polite" id="why">The ID and amount match. The second delivery adds nothing to the total.</p>
+</div>
+<div class="grid">
+<article><h3>One atomic decision</h3><p>Two workers can both see a missing ID before either writes it. Java’s <code>putIfAbsent</code> lets one worker claim the ID. The other checks the stored amount.</p></article>
+<article><h3>How the tests caught a defect</h3><p>In a disposable copy, replacing <code>putIfAbsent</code> with <code>put</code> let a changed amount overwrite the first record. The exact retry still passed. The conflict test failed.</p></article>
+</div>
+<p><strong>Concurrency check</strong> · Eight workers submitted 64 identical deliveries. The test recorded one acceptance, 63 duplicates and a total of €25.</p>
+<details><summary>What this exercise proves and where it stops</summary><p>These are recorded Java test cases. The browser displays their outcomes. This single-process example loses state on restart. A production design needs durable storage and a transaction that covers both the event ID and the ledger entry.</p></details>
+<h3>How I work with coding agents</h3>
+<p>At work I use Codex and Claude Code for code exploration, refactoring and review. I use architecture decisions and project instructions to guide changes. I check the result with tests and manual review.</p>
+<p>Built with Codex, this exercise includes a reusable review skill. It asks an agent to trace two competing workers, run the checks and introduce a fault in an isolated copy. The reviewer can compare the evidence with the original contract.</p>
+<a href="replay-lab.zip" download>Download Java source, tests and review skill ↓</a>
+</section>
+<section>
+<small>02 / Professional experience</small>
+<h2>Financial infrastructure</h2>
+<div class="grid">
+<article><h3>Multichain transaction processing</h3><p>As a Senior Scala Developer, I integrated Tezos, Ethereum-like and Bitcoin-like networks. I designed a lightweight event sourcing model for a client who needed configurable rules for financial flows.</p></article>
+<article><h3>Payment integration at KVP 24</h3><p>I led a migration from a costly legacy protocol to direct host-to-host communication between financial institutions. Our billing platform served over one million customer accounts.</p></article>
+</div>
+</section>
+<section>
+<small>03 / Open source</small>
+<h2>Tools for developers</h2>
+<div class="grid">
+<article><h3><a href="https://github.com/Prikaz98/grpclient.el">GRPClient ↗</a></h3><p>I built an Emacs extension to write gRPC calls in plain text. It uses server reflection to generate request templates and grpcurl to execute them.</p><a href="https://melpa.org/#/grpclient">Package on MELPA</a></article>
+<article><h3><a href="https://github.com/Prikaz98/smacs">Smacs ↗</a></h3><p>I’m building an Emacs-style editor in C with SDL. I implemented file navigation, text search and syntax highlighting for C.</p></article>
+</div>
+</section>
+</main>
+<footer>Remote · Novi Sad · Belgrade <a href="https://www.linkedin.com/in/ivan-prikaznov-6a5ba4253/">Contact me on LinkedIn ↗</a></footer>
+<script>
+const cases = [
+ ['A','€25','Duplicate','€25','The ID and amount match. The second delivery adds nothing to the total.'],
+ ['A','€40','Conflict','€25','The same ID carries a different amount. Flag the conflict and keep the original €25.'],
+ ['B','€25','Accepted','€50','A different ID identifies a separate payment, even when the amount matches.']
+];
+function showCase(){
+ const row=cases[document.querySelector('input:checked').value];
+ ['eventId','amount','result','total','why'].forEach((id,i)=>document.getElementById(id).textContent=row[i]);
+}
+document.querySelector('fieldset').addEventListener('change',showCase);
+showCase();
+</script>
+</body>
+</html>
