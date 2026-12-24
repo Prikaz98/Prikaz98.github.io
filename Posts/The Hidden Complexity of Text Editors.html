@@ -8,15 +8,15 @@
     <link rel="stylesheet" href="../style.css">
     <style>
       /* Additions for this post. The base theme is ../style.css */
-      body { line-height: 1.55; color: #3c3836; -webkit-text-size-adjust: 100%; }
+      body { color: #3c3836; -webkit-text-size-adjust: 100%; }
       p { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 9 4 4; }
       h1 { color: #076678; font-size: 2em; line-height: 1.15; text-wrap: balance; }
-      h2 { color: #b57614; margin-top: 2.4em; padding-bottom: .2em; border-bottom: 2px solid #ebdbb2; }
+      h2 { color: #875508; margin-top: 2.4em; padding-bottom: .2em; border-bottom: 2px solid #ebdbb2; }
       h3 { color: #8f3f71; margin-top: 2em; }
       h2, h3 { line-height: 1.25; scroll-margin-top: 1em; }
-      a { color: #427b58; text-underline-offset: .15em; text-decoration-thickness: 1px; }
-      a:hover { color: #af3a03; }
-      a:focus-visible, input:focus-visible { outline: 2px solid #af3a03; outline-offset: 2px; }
+      a { color: #346544; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+      a:hover { color: #983303; }
+      a:focus-visible, input:focus-visible { outline: 2px solid #983303; outline-offset: 2px; }
       h2 a.anchor, h3 a.anchor { color: inherit; text-decoration: none; }
       h2 a.anchor:hover, h3 a.anchor:hover { text-decoration: underline; }
       code { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: .86em;
@@ -28,10 +28,10 @@
       .table { overflow-x: auto; margin: 1.2em 0; }
       table { border-collapse: collapse; width: 100%; font-size: .88em; line-height: 1.4; }
       th, td { text-align: left; vertical-align: top; padding: .5em .8em .5em 0; border-bottom: 1px solid #d5c4a1; }
-      th { color: #7c6f64; border-bottom-width: 2px; }
+      th { color: #66594f; border-bottom-width: 2px; }
       .content ul { padding-left: 1.1em; }
       .content li { margin: .4em 0; }
-      .content ul.links li::before { content: "-"; color: #7c6f64; margin-left: -1em; display: inline-block; width: 1em; }
+      .content ul.links li::before { content: "-"; color: #66594f; margin-left: -1em; display: inline-block; width: 1em; }
       nav.toc { margin: 2em 0; padding: .9em 1.2em; background: #f2e5bc; border-radius: 4px; font-size: .88em; }
       nav.toc ul { margin: 0; padding: 0; }
       nav.toc ul ul { padding-left: 1.4em; }
@@ -43,7 +43,7 @@
       .try input { margin: 0; flex: 1 1 5em; min-width: 0; accent-color: #b57614; }
       .try output { font-variant-numeric: tabular-nums; min-width: 5.5em; }
       .try pre span { display: block; padding-left: calc(var(--d) * var(--w, 4) * 1ch); }
-      .date { color: #7c6f64; font-size: .85em; margin-top: 3em; }
+      .date { color: #66594f; font-size: .85em; margin-top: 3em; }
       @media (max-width: 600px) {
         body { font-size: 18px; margin: 0; }
         .content { padding: 28px 18px 48px; }
@@ -51,13 +51,18 @@
         pre { font-size: 12.5px; padding: 12px 14px; }
       }
     </style>
+    <link rel="stylesheet" href="../reading.css">
   </head>
   <body>
     <div class="content" id="note">
+<a href="../index.html#posts">← All posts</a>
 <h1>The Hidden Complexity of Text Editors</h1>
+<p class="meta"><time datetime="2026-12-24">24 Dec 2026</time> · About 29 min read</p>
 <p>Over my career I have tried a whole bunch of text editors, from powerful environments like IntelliJ IDEA and Eclipse to minimalist ones like acme. For me the best one is Emacs, especially if you don't load it with too many extensions. At some point just using editors wasn't enough, and I wanted to know what it takes to make one.</p>
 <p>It turned out that behind the most ordinary program on a programmer's computer there is a lot of hidden complexity. This article is a tour of it: how editors store text and draw it, how we move around in it, how editors are built and extended, and how they learn to understand code. On the way we will look at some roads that most editors didn't take, because they are often the most interesting ones.</p>
 <p>I'm not going to tell you which way is the best. I just want to share what I found, and to put it in order for myself too.</p>
+<details id="contents" open>
+<summary>Contents</summary>
 <nav class="toc" aria-label="Contents">
 <ul>
 <li><a href="#the-core">The Core</a>
@@ -86,6 +91,8 @@
 <li><a href="#summary">Summary</a></li>
 </ul>
 </nav>
+</details>
+<script src="../contents.js" defer></script>
 <h2 id="the-core"><a class="anchor" href="#the-core">The Core</a></h2>
 <h3 id="data-organization"><a class="anchor" href="#data-organization">Data Organization</a></h3>
 <p>What can be simpler than storing text? It's just a sequence of characters. That's what I thought when I started writing my own toy editor, <a href="https://github.com/Prikaz98/smacs">smacs</a>.</p>
@@ -215,6 +222,8 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p><b>Web.</b> Buttons, layout, fonts, everything is ready. But you pay for every layer between you and the pixels. Atom <a href="https://blog.bolinfest.com/2015/10/">moved its editor to React</a> in 2014. In February 2015, Nathan Sobo <a href="https://github.com/atom/atom/pull/5624">replaced it with manual DOM updates</a>, because "very few abstractions come without at least some overhead". Later he and his colleagues left the DOM completely and made Zed, which is <a href="https://zed.dev/blog/videogame">"rendered like a videogame"</a>. VS Code stayed on the web, but in 2017 its built-in terminal <a href="https://code.visualstudio.com/blogs/2017/10/03/terminal-renderer">moved from the DOM to canvas</a>, because sometimes the layout alone took longer than one frame.</p>
 <p>And then there is Emacs, which works both in a window and in a terminal, so it gets the problems of both worlds.</p>
 <p>There is no perfect place for an editor. You just choose what to fight with.</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="ways-of-editing"><a class="anchor" href="#ways-of-editing">Ways of Editing</a></h2>
 <h3 id="with-and-without-modes"><a class="anchor" href="#with-and-without-modes">With and Without Modes</a></h3>
 <p>Up to this point, all the complexity was inside the editor. Now let's look at it from the other side of the screen. People have had very different ideas about how to make working with text better, and here you don't argue with a data structure anymore. You argue with other people :D</p>
@@ -257,12 +266,16 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>That's why acme doesn't need plugins in the usual sense. It shows its windows to other programs as files, so an "extension" is just a small program that reads and writes them, in any language you like. Even LSP support, <a href="https://github.com/9fans/acme-lsp">acme-lsp</a>, is a separate program. It's the Unix philosophy taken seriously: the editor doesn't try to replace the operating system, it gives you a comfortable place to work with it. And there is no visual noise at all.</p>
 <p>So why don't we all use it? It's super simple and super hard to get used to at the same time. You need <a href="https://davidyat.es/2015/11/13/text-editors-ii-acme/">a real three-button mouse</a>, and good luck finding one today. You have to live without syntax highlighting, and that's on purpose. And you have to forget <a href="https://satran.github.io/2014/05/25/bitter-sweet-acme.html">what you think an editor should be</a>. Pike himself wrote in 1994 that more applications were needed "to prove that Acme's approach is viable".</p>
 <p>The big crowd went another way. But this road is not abandoned: acme is still maintained as a part of <a href="https://github.com/9fans/plan9port">plan9port</a>, and there is <a href="https://github.com/rjkroege/edwood">Edwood</a>, a version in Go. And its ideas don't look so strange anymore. When you Ctrl+click on <code>main.c:112</code> in the VS Code terminal and <a href="https://code.visualstudio.com/docs/terminal/basics">the file opens on that line</a>, you are doing what acme users have been doing for thirty years.</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="architecture-backend-and-frontend"><a class="anchor" href="#architecture-backend-and-frontend">Architecture: Backend and Frontend</a></h2>
 <p>A text editor looks like the most ordinary desktop application. You start it, you get a window, you close the window, and it's gone. That's exactly how smacs works: one process does everything.</p>
 <p>But a desktop application can have layers too, just like a web service. My favorite example is Emacs. You can start it as a daemon with <code>emacs --daemon</code>, and nothing appears on the screen. There is no window at all, just an editor sitting in the background. Then you run <code>emacsclient -c</code>, and here is your window. Run it again, and here is another one. Run <code>emacsclient -t</code>, and you are in the same session from a terminal, with the same open files and the same history. Close them all, and the session is still there, waiting for you.</p>
 <p>So the daemon is the backend, and the windows are the frontend. <code>emacsclient</code> itself is more like a doorbell: it asks <a href="https://github.com/emacs-mirror/emacs/blob/master/doc/emacs/misc.texi">the server</a> to open a window, and the server does the drawing. Neovim goes further: its interface can be <a href="https://neovim.io/doc/user/api-ui-events.html">a separate program</a> that talks to the core.</p>
 <p>And if the parts can talk to each other, why keep them on one machine? JetBrains built <a href="https://blog.jetbrains.com/blog/2021/11/29/welcome-to-fleet/">Fleet</a> around this idea. The project and almost all the brains of the IDE could live on a remote server, while you worked as if everything was local. Fleet itself <a href="https://blog.jetbrains.com/fleet/2025/12/the-future-of-fleet/">is gone</a>, but the idea isn't: <a href="https://code.visualstudio.com/docs/remote/remote-overview">VS Code</a> and <a href="https://zed.dev/blog/remote-development">Zed</a> can do it today. And it isn't new either. Back in 1987, <a href="https://plan9.io/sources/plan9/sys/doc/sam/sam.html">sam</a> could draw the text on one machine and edit it on another, over a 9600 bps line.</p>
 <p>But more parts mean more work. The author of <a href="https://raphlinus.github.io/xi/2020/06/27/xi-retrospective.html">xi</a> put the interface, the core and the plugins into separate processes, and later admitted that the whole design would "require significantly more work than necessary". One process is boring, but it never has to argue with itself.</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="extensibility"><a class="anchor" href="#extensibility">Extensibility</a></h2>
 <p>The creator of an application doesn't always know how exactly people will use it. With a text editor it's even harder, because everybody works with text in their own way. Some editors accept this and give you the freedom to finish the job yourself. That makes extensibility one more important aspect of a text editor, and one more source of complexity: now you have to design not only the editor, but also the ways to change it.</p>
 <p>Emacs and <a href="https://github.com/lem-project/lem">Lem</a> give you the most freedom. Both have a Lisp inside, Emacs Lisp in one and Common Lisp in the other, and you use it to change how the editor behaves while it's running. You write a function, evaluate it, and it's already a part of the editor. No project, no build, no restart.</p>
@@ -271,6 +284,8 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>This freedom has a price. If you can change everything, you can break everything, and so can any package you install. Even <a href="https://github.com/emacs-mirror/emacs/blob/master/doc/lispref/functions.texi">the Emacs manual</a> warns that changing somebody else's function "can be a source of bugs".</p>
 <p>Modern editors made another choice. A VS Code extension runs in a separate process and talks to the editor through an API. In its <code>package.json</code> it declares what it adds and when it should wake up, and it has <a href="https://code.visualstudio.com/api/extension-capabilities/overview">no access to the interface itself</a>. Zed compiles extensions <a href="https://zed.dev/blog/zed-decoded-extensions">from Rust to WebAssembly</a> and runs them in a sandbox, and you can <a href="https://zed.dev/docs/extensions/capabilities">limit what they are allowed to do</a>. It's a reasonable protection: a bad extension shouldn't ruin your editor.</p>
 <p>But then even a small personal thing becomes a project with a manifest. You can still do it, it's just a longer way from "I wish" to "it works", and I think many people never start. Maybe that's what users of the popular editors are missing today, and they don't even know it.</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="coding"><a class="anchor" href="#coding">Coding</a></h2>
 <h3 id="syntax-highlighting"><a class="anchor" href="#syntax-highlighting">Syntax Highlighting</a></h3>
 <p>Why do we color code at all? Because code is dense, and the eye needs something to hold on to. A color tells you what you are looking at before you read it: this is a comment, this is a string, and here is a string that somebody forgot to close. You find things faster, and you get lost less often in a big file.</p>
@@ -307,6 +322,8 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
     | &lt;--------------------------------------------- |</pre>
 <p>The nice trick is what they talk about. There are no classes, types or syntax trees in these questions and answers, only files and positions in the text. Every language has those, so the same question works for Scala, Go and Python.</p>
 <p>And what does the editor have to do? Start the server as a separate process and agree with it on what both of them can do. Tell it about every change, because while a file is open, the truth is in the editor and not on the disk. Turn a key press into a question, and turn the answer into something you can see: a jump, a list, a red line under the code. The editor still knows nothing about the language. It only knows how to ask.</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="my-favorite-editor-features"><a class="anchor" href="#my-favorite-editor-features">My Favorite Editor Features</a></h2>
 <p>Some features don't fit into any chapter, I just like them.</p>
 <h3 id="virtual-indentation-in-4coder"><a class="anchor" href="#virtual-indentation-in-4coder">Virtual Indentation in 4coder</a></h3>
@@ -338,13 +355,17 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>They use it themselves, too. Open <a href="https://github.com/4coder-archive/4coder/blob/master/custom/4coder_code_index.cpp">the source file</a> where this feature lives, and you will see that almost every line sticks to the left edge. On GitHub it looks like somebody broke the formatting. In 4coder it's just normal code.</p>
 <p>There is a catch, too. To draw an indentation, the editor has to understand the code first. And everybody without such an editor sees a wall of text, so 4coder can also write ordinary indentation into the file when you save it.</p>
 <p>But I like the idea itself. We already know that the text in memory and the text on the screen are two different things. 4coder just takes one more step: how the code looks is not the file's business, it's the business of the editor and the person who is looking at it.</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="summary"><a class="anchor" href="#summary">Summary</a></h2>
 <p>I started <a href="https://github.com/Prikaz98/smacs">smacs</a> to learn how text editors work inside and what is so hard about them. Now I know: almost everything.</p>
 <p>And the hardest part is not the big things, it's the small ones. Delete a word. Type over a selection. Click somewhere and get the cursor exactly where you expected it. We are so used to all of this that we notice it only when it doesn't work. And nothing here lives on its own. I added UTF-8, and most of my editing functions had to be rewritten.</p>
 <p>Larry Tesler, one of the authors of the modeless Gypsy, has <a href="https://interactions.acm.org/archive/view/july-august-2012/a-personal-history-of-modeless-text-editing-and-cut-copy-paste">a law</a> about complexity: "Every system has an irreducible amount of complexity; the only question is, who is going to have to deal with it?" I think this whole article is about that question. A smart data structure can deal with it, or a language server, or the user who writes their own extension. But somebody always has to.</p>
 <p>That's why I don't believe in one right way to build an editor. Most people didn't follow acme, and most editors still store indentation in the file. But the ideas from these roads didn't disappear. Sam was split between two machines in 1987, and today we call it remote development. So it's worth looking at the strange editors too, maybe you will find something there that everybody will use in twenty years.</p>
 <p>To write a proper modern text editor, you have to work a lot. I haven't written one yet. But next time your editor puts the cursor in the right place, remember that somebody had to think about it :D</p>
-<p class="date">Date: Thu Dec 24 2026</p>
+
+<p class="back"><a href="#contents">↑ Back to contents</a></p>
+<a href="../index.html#posts">← All posts</a>
     </div>
   </body>
 </html>

@@ -1,15 +1,13 @@
 <!DOCTYPE html>
+<html lang="en">
   <head>
-    <style>
-      .header ul li {
-          display: inline;
-      }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta charset="utf-8">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./reading.css">
+    <title>Ivan's Page</title>
   </head>
   <body>
-    <title>Ivan's Page</title>
     <div class="content">
 
       <div class="header">
@@ -18,29 +16,38 @@
           <li><a href="https://github.com/Prikaz98">github</a></li>
           <li><a href="https://t.me/picopl_rs">picopl</a></li>
           <li><a href="./Prikaznov CV.html">cv</a></li>
-          <li><a href="./portfolio/">portfolio</a></li>
         </ul>
       </div>
 
-      <div class="about">
-        <p>Hi! </p>
+      <p class="intro">Hi, I’m Ivan. I build backend services with Scala, Java, Kotlin,
+        and a bit of Clojure. I write about text editors and the tools I use every day.</p>
 
-        <p>
-          I'm a Software Engineer specializing in backend development with JVM
-          languages (especially Scala, Java, Kotlin, and a bit of Clojure). I've
-          always been passionate about programming and everything related to it,
-          from technologies and methodologies to even the occasional programming
-          meme.
-        </p>
-        <p>Welcome to my page!</p>
-
-        <p>Theme of page inspired by <a href="https://github.com/morhetz/gruvbox">Gruvbox Light</a></p>
-      </div>
-
-      <h2>Navigation</h2>
-      <div id="students">
-        <ul><li><a href="Posts/index.html">Posts</a></li></ul>
-      </div>
+      <section aria-labelledby="posts">
+        <h2 id="posts">Posts</h2>
+        <ul class="posts">
+          <li>
+            <a href="./Posts/The Hidden Complexity of Text Editors.html">The Hidden Complexity of Text Editors</a>
+            <time datetime="2026-12-24">24 Dec 2026</time>
+            <p>How editors store text, draw it on screen, and understand code.</p>
+          </li>
+          <li>
+            <a href="./Posts/Scala Developement with Emacs.html">Scala Development with Emacs</a>
+            <time datetime="2025-02-22">22 Feb 2025</time>
+            <p>How I navigate Scala code, manage imports, and refactor without a full IDE.</p>
+          </li>
+          <li>
+            <a href="./Posts/A Brief Article About the Lem Editor.html">A Brief Article About the Lem Editor</a>
+            <time datetime="2025-02-18">18 Feb 2025</time>
+            <p>What Lem offers out of the box and how it compares with Emacs.</p>
+          </li>
+          <li>
+            <a href="./Posts/My Journey from IntelliJ IDEA to Minimal Configuration Emacs.html">From IntelliJ IDEA to Minimal Emacs</a>
+            <time datetime="2025-01-25">25 Jan 2025</time>
+            <p>Why I left IntelliJ IDEA and simplified my Emacs setup.</p>
+          </li>
+        </ul>
+      </section>
+      <footer>Theme inspired by <a href="https://github.com/morhetz/gruvbox">Gruvbox Light</a></footer>
     </div>
   </body>
 </html>
