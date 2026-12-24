@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 306" width="700" height="306">
+<title>The file stores no indentation. Two views display the same nested loop with two or four spaces per level.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="306" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="121" y="47.8" fill="#d5c4a1" font-size="23">File</text>
+<rect x="11.5" y="77" width="219" height="208" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="21.0" y="114.1" fill="#fbf1c7" font-size="18" text-anchor="start">if (ready){</text>
+<text x="21.0" y="150.1" fill="#fabd2f" font-size="18" text-anchor="start">while (x &gt; 0){</text>
+<text x="21.0" y="186.1" fill="#fabd2f" font-size="18" text-anchor="start">--x;</text>
+<text x="21.0" y="222.1" fill="#fabd2f" font-size="18" text-anchor="start">}</text>
+<text x="21.0" y="258.1" fill="#fbf1c7" font-size="18" text-anchor="start">}</text>
+<text x="349" y="47.8" fill="#d5c4a1" font-size="23">2 spaces</text>
+<rect x="239.5" y="77" width="219" height="208" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="249.0" y="114.1" fill="#fbf1c7" font-size="18" text-anchor="start">if (ready){</text>
+<text x="270.68" y="150.1" fill="#fabd2f" font-size="18" text-anchor="start">while (x &gt; 0){</text>
+<text x="292.36" y="186.1" fill="#fabd2f" font-size="18" text-anchor="start">--x;</text>
+<text x="270.68" y="222.1" fill="#fabd2f" font-size="18" text-anchor="start">}</text>
+<text x="249.0" y="258.1" fill="#fbf1c7" font-size="18" text-anchor="start">}</text>
+<text x="577" y="47.8" fill="#d5c4a1" font-size="23">4 spaces</text>
+<rect x="467.5" y="77" width="219" height="208" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="477.0" y="114.1" fill="#fbf1c7" font-size="18" text-anchor="start">if (ready){</text>
+<text x="520.36" y="150.1" fill="#fabd2f" font-size="18" text-anchor="start">while (x &gt; 0){</text>
+<text x="563.72" y="186.1" fill="#fabd2f" font-size="18" text-anchor="start">--x;</text>
+<text x="520.36" y="222.1" fill="#fabd2f" font-size="18" text-anchor="start">}</text>
+<text x="477.0" y="258.1" fill="#fbf1c7" font-size="18" text-anchor="start">}</text>
+</g>
+</svg>

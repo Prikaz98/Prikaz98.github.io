@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 342" width="700" height="342">
+<title>Take 5 characters from original offset 0, then ! from add offset 0, then 9 characters from original offset 5.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="342" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="233" y="41.8" fill="#d5c4a1" font-size="23">Original buffer</text>
+<text x="574" y="41.8" fill="#d5c4a1" font-size="23">Add buffer</text>
+<rect x="43" y="63" width="160" height="54" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="123" y="98.8" fill="#8ecdbd" font-size="26">hello</text>
+<rect x="215" y="63" width="240" height="54" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="335" y="98.8" fill="#c2bcfa" font-size="26">\nlinkedin</text>
+<rect x="505" y="63" width="138" height="54" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="574" y="98.8" fill="#fabd2f" font-size="26">!</text>
+<text x="350" y="163.8" fill="#d5c4a1" font-size="23">Pieces in reading order</text>
+<rect x="23" y="188" width="198" height="130" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="122" y="226.8" fill="#8ecdbd" font-size="26">hello</text>
+<text x="122" y="265.1" fill="#d5c4a1" font-size="21">start 0</text>
+<text x="122" y="297.1" fill="#d5c4a1" font-size="21">length 5</text>
+<rect x="251" y="188" width="198" height="130" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="350" y="226.8" fill="#fabd2f" font-size="26">!</text>
+<text x="350" y="265.1" fill="#d5c4a1" font-size="21">start 0</text>
+<text x="350" y="297.1" fill="#d5c4a1" font-size="21">length 1</text>
+<rect x="479" y="188" width="198" height="130" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="578" y="226.8" fill="#c2bcfa" font-size="26">\nlinkedin</text>
+<text x="578" y="265.1" fill="#d5c4a1" font-size="21">start 5</text>
+<text x="578" y="297.1" fill="#d5c4a1" font-size="21">length 9</text>
+<path d="M225 252 L246 252" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M453 252 L474 252" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+</g>
+</svg>

@@ -24,7 +24,6 @@
       pre { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 15px;
             font-weight: 400; line-height: 1.4; background: #282828; color: #ebdbb2;
             margin: 1.2em 0; padding: 16px 20px; border-radius: 4px; }
-      pre .e { display: inline-block; white-space: pre; }
       .table { overflow-x: auto; margin: 1.2em 0; }
       table { border-collapse: collapse; width: 100%; font-size: .88em; line-height: 1.4; }
       th, td { text-align: left; vertical-align: top; padding: .5em .8em .5em 0; border-bottom: 1px solid #d5c4a1; }
@@ -50,6 +49,7 @@
         p { text-align: left; }
         pre { font-size: 12.5px; padding: 12px 14px; }
       }
+      img.storage { padding: 0; margin: 1em auto .5em; width: 100%; }
     </style>
     <link rel="stylesheet" href="../reading.css">
   </head>
@@ -97,34 +97,23 @@
 <h3 id="data-organization"><a class="anchor" href="#data-organization">Data Organization</a></h3>
 <p>What can be simpler than storing text? It's just a sequence of characters. That's what I thought when I started writing my own toy editor, <a href="https://github.com/Prikaz98/smacs">smacs</a>.</p>
 <p>My first idea looked absolutely logical: text is a two-dimensional array. The first index is the line number, so I can jump to any line and change only that line.</p>
-<pre>"hello\nlinkedin"
-
-lines[0] -&gt; |h|e|l|l|o|
-lines[1] -&gt; |l|i|n|k|e|d|i|n|</pre>
+<img class="storage" src="text-storage/lines.svg" width="700" height="223" alt="Two arrays store hello and linkedin separately. Each cell holds one ASCII character." loading="lazy">
 <p>Jumping to a line was easy. Everything else was not. Inserting and deleting meant moving arrays around all the time, and pressing Enter in the middle of a line meant splitting one array into two. I gave up on it quite quickly and took the most boring option: one flat array, plus the start and end of every line.</p>
-<pre>data:  |h|e|l|l|o|\n|l|i|n|k|e|d|i|n|
-lines: {0, 5} {6, 14}</pre>
+<img class="storage" src="text-storage/flat.svg" width="700" height="190" alt="One array holds hello, a newline at offset 5, and linkedin. The line ranges exclude the end offset." loading="lazy">
 <p>It's simple, and it works. But simple is not free. After every edit, smacs scans the whole file again to find the lines. For a small C file, who cares? For a huge log, that's a lot of work for one typed character.</p>
 <p>So what do real editors do? Let's take the same text and type <code>!</code> after <code>hello</code>.</p>
 <p><b>Array of lines.</b> My first idea, done properly. Only one line changes, the others stay where they are.</p>
-<pre>[0] -&gt; "hello!"
-[1] -&gt; "linkedin"</pre>
+<img class="storage" src="text-storage/array.svg" width="700" height="170" alt="Array entries 0 and 1 point to hello! and linkedin. Only line 0 changes." loading="lazy">
 <p><b>Linked list of lines.</b> Each line knows its neighbors. Adding a line is cheap because you only change a few links. Finding line 100,000 is not, because you have to walk there.</p>
-<pre>["hello!"] &lt;-&gt; ["linkedin"]</pre>
+<img class="storage" src="text-storage/list.svg" width="700" height="152" alt="The hello! node links to linkedin. The previous link points back to hello!." loading="lazy">
 <p><b>Gap buffer.</b> One flat array with a hole at the place where you edit. Typing fills the hole, so nothing else moves. The price comes when you jump far away and start typing there: the hole has to move with you.</p>
-<pre>before: |h|e|l|l|o|_|_|_|_|\n|l|i|n|k|e|d|i|n|
-after:  |h|e|l|l|o|!|_|_|_|\n|l|i|n|k|e|d|i|n|</pre>
+<img class="storage" src="text-storage/gap.svg" width="700" height="230" alt="Typing ! fills the first of four empty cells. The newline and linkedin stay in place." loading="lazy">
 <p><b>Piece table.</b> The original text is never touched. Everything you type goes to the end of a second buffer, and a list of pieces says how to put the document together.</p>
-<pre>original: hello\nlinkedin    (read-only)
-added:    !                  (append-only)
-
-pieces:   {original, start 0, length 5}   "hello"
-          {added,    start 0, length 1}   "!"
-          {original, start 5, length 9}   "\nlinkedin"</pre>
+<img class="storage" src="text-storage/pieces.svg" width="700" height="342" alt="Take 5 characters from original offset 0, then ! from add offset 0, then 9 characters from original offset 5." loading="lazy">
 <p><b>Rope.</b> A tree with small chunks of text in the leaves. The nodes above keep totals, such as the number of characters and line breaks, so the editor can find any position without reading everything.</p>
-<pre>        [15 chars, 1 line break]
-           /              \
-     "hello!\n"        "linkedin"</pre>
+<img class="storage" src="text-storage/rope.svg" width="700" height="260" alt="The left leaf contains hello! and a newline. The right leaf contains linkedin. Together they hold 15 characters and one line break." loading="lazy">
+<p><b>Tree of blocks.</b> A leaf can hold several lines. The branches store line counts so the editor can skip whole blocks when it looks for a line. For this example, imagine that each block holds just one line.</p>
+<img class="storage" src="text-storage/blocks.svg" width="700" height="273" alt="The root counts two lines. The first block holds hello! and the second holds linkedin." loading="lazy">
 <p>If you want to see how it looks in real life, pick an editor and read its source code:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Approach</th><th scope="col">Editors</th></tr></thead>
@@ -153,27 +142,16 @@ pieces:   {original, start 0, length 5}   "hello"
 <p>In the previous section I cheated a little. Every cell in my diagrams was one character and one byte at the same time. With ASCII that's true, and life is great: to move the cursor right, add one; to delete a character, remove one byte.</p>
 <p>But I write in Russian too, and I do it in my own editor. Without UTF-8 it would be useless for me, so I had to add it.</p>
 <p>In UTF-8, characters have different sizes:</p>
-<pre>h    68
-п    D0 BF
-<span class="e" style="width:5ch">🤦</span>F0 9F A4 A6</pre>
+<img class="storage" src="text-storage/utf8.svg" width="700" height="240" alt="In UTF-8, h takes one byte, Cyrillic п takes two, and the facepalm emoji takes four." loading="lazy">
 <p>The first byte tells you how long the character is. All the other bytes have a special mark that says "I'm not the beginning". So moving forward is easy: read the first byte and jump. Moving backward is less fun. When you press Backspace, you are standing after the last byte, and you have to walk back until you find the first one.</p>
 <p>Sounds like a small change, right? When I started adding it, everything broke at once. Even moving the cursor from one character to the next. I had to rewrite the lion's share of the editing functions, because all of them silently believed that a character is a byte.</p>
 <p>And some of them still do. While working on this article, I found out that smacs remembers the cursor column in bytes. Put the cursor after the third letter of <code>hello</code> and press Down:</p>
-<pre>      3 bytes
-         v
-|h |e |l |l |o |
-|D0 BF|D1 80|D0 B8|D0 B2|D0 B5|D1 82|     "привет"
-         ^
-   the middle of "р"</pre>
+<img class="storage" src="text-storage/cursor.svg" width="700" height="289" alt="Byte offset 3 falls after hel in hello but between D1 and 80 in the Cyrillic letter р in привет." loading="lazy">
 <p>The cursor lands inside a letter. At least I'm in good company. Linus Torvalds <a href="https://github.com/torvalds/uemacs/commit/ddd45db">fixed the same bug</a> in uemacs in 2012. As he wrote in the commit message, the right columns are better than "moving randomly left and right when you move up and down".</p>
 <p>UTF-8 is not the end of the story either. Old files come in old encodings, and sometimes there is no way to tell which one. Latin-1 and Latin-2 use the same bytes for different letters, so Emacs has <a href="https://github.com/emacs-mirror/emacs/blob/master/doc/emacs/mule.texi">a priority list</a> and simply takes the first encoding that fits. And if you want to support LSP, the protocol for language servers (more about it later), say hello to UTF-16: by default, <a href="https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/">it</a> counts positions inside a line in UTF-16 units, even if both your editor and your file use UTF-8.</p>
 <p>OK, let's say you did all of that. Now delete this: 🤦🏼‍♂️</p>
 <p>For you it's one character. For Unicode it's five code points, 17 bytes in total:</p>
-<pre><span class="e" style="width:8ch">🤦</span>U+1F926   face palm
-<span class="e" style="width:8ch">🏼</span>U+1F3FC   skin tone
-        U+200D    invisible joiner
-<span class="e" style="width:8ch">♂</span>U+2642    male sign
-        U+FE0F    "show it as an emoji"</pre>
+<img class="storage" src="text-storage/cluster.svg" width="700" height="393" alt="One emoji combines a facepalm, skin tone, zero width joiner, male sign and emoji variation selector. Total size is 17 UTF-8 bytes." loading="lazy">
 <p>In smacs you have to press Backspace five times to get rid of it, and the poor guy falls apart piece by piece. The correct unit here is called a grapheme cluster, and <a href="https://www.unicode.org/reports/tr29/">the rules for finding it</a> are a separate document of the Unicode standard.</p>
 <p>So "what is one character?" is a real question, and a byte is the wrong answer. A code point is the wrong answer too.</p>
 <p>If you want to dig deeper:</p>
@@ -185,38 +163,23 @@ pieces:   {original, start 0, length 5}   "hello"
 <p>When you type, you don't see any trees. You don't see the hole in the gap buffer moving after your cursor, and you don't see how a linked list relinks its nodes. You see letters on a grid.</p>
 <p>That's because an editor has a second data structure, the one for the screen. Its elements are not lines or pieces but visible things: this letter, at this place, of this size. And each of them remembers where in the text it came from.</p>
 <p>Let's take a tab and the Russian word <code>да</code> ("yes"):</p>
-<pre>memory:   09 | D0 B4 | D0 B0 | 0A
-          \t   д       а       \n
-
-items:    x=0  width=4  byte 0      (tab)
-          x=4  width=1  byte 1      д
-          x=5  width=1  byte 3      а
-
-screen:   |    |д|а|</pre>
+<img class="storage" src="text-storage/screen.svg" width="700" height="334" alt="The tab at byte 0 spans four cells. д and а start at bytes 1 and 3 and fill cells 4 and 5. Byte 5 starts a new line." loading="lazy">
 <p>Notice that nothing matches one to one. The tab is one byte, but it takes four cells here. A Russian letter is two bytes, but one cell. And the line break is not on the screen at all, it only tells the next line to start lower.</p>
 <p>When I got to this part, I wanted my code to be clean. One function draws the text, another one draws the selection, and a third one draws the cursor. Sounds reasonable, right? But the cursor position is the sum of the widths of all the letters before it. The cursor width depends on the letter under it. And if a long line continues on the next row, the selection has to continue there too. Everything depends on everything. So I put the clean code principles aside until better times and pushed it all into one procedure.</p>
 <p>There is good news too: you only have to do it for the part of the text that the user is looking at. That's what text editors have in common with video games. If the player can't see the mountain behind their back, nobody draws it. A file can have a million lines, but only about fifty of them are on the screen.</p>
 <p>And we cut the text not only from the top and the bottom. Lines can be longer than the window, so there is one more question: is line wrapping on or off?</p>
-<pre>wrapping off:              wrapping on:
-
-|this is a lo|ng line      |this is a lo|
-|end         |             |ng line     |
-                           |end         |</pre>
+<img class="storage" src="text-storage/wrap.svg" width="700" height="258" alt="Without wrapping, ng line extends outside the window. With wrapping, it occupies a second row before end." loading="lazy">
 <p>If it's off, we also cut the text on the sides, and the editor has to remember how far it is scrolled to the right. If it's on, nothing is hidden on the side, but one line in memory becomes two or more rows on the screen. So a row is not a line anymore, and that's one more thing that doesn't match one to one. In smacs I took the easy way: wrapping is always on. It turned out to be not so easy: press Down on a wrapped line, and the cursor jumps to the next line of the file, not to the next row you see. I still haven't fixed it :D</p>
 <p>Now the way back. The user clicks somewhere, and all you get is <code>x</code> and <code>y</code>. No line, no byte, just a point in the window. This is where the second structure helps again: find the item under the mouse, and it already knows its place in the text.</p>
 <p>And what if there is nothing under the mouse? In smacs, I clicked to the right of <code>hi</code>, and look where the cursor went:</p>
-<pre>hi        x          &lt;- I clicked here
-short
-this is a long line
-          ^          &lt;- the cursor is here</pre>
+<img class="storage" src="text-storage/click.svg" width="700" height="225" alt="A click past hi places the cursor two rows too low, at the same column on the third line." loading="lazy">
 <p><a href="https://github.com/Prikaz98/smacs/blob/7bdce40e84d2e5766958acaf4262f3606c4763b8/src/render.c#L656">My code</a> looks for the first item that is not above and not to the left of the click, so it happily skips two lines and finds a letter there. There is even a <code>fixme</code> about it. <a href="https://github.com/4coder-archive/4coder/blob/master/custom/4coder_layout.cpp">4coder</a> does it properly: first it finds the row, and then the closest character in that row.</p>
 <p>Is it a hard problem? No, it's a trifle. But a text editor is made of such trifles, and nobody notices them until one of them doesn't work.</p>
 <h3 id="how-to-show-it"><a class="anchor" href="#how-to-show-it">How to Show It</a></h3>
 <p>So, we have a structure for the text and a structure for the screen. Now we only need to put it on a real screen and read a real keyboard. And here comes another fight: some things you get for free, and the rest is your problem.</p>
 <p><b>Terminal.</b> The output is almost a gift. Fonts, the window and the grid are already there. The editor just <a href="https://github.com/torvalds/uemacs/blob/master/tcap.c">sends commands</a> like "move the cursor here" or "clear the rest of the line", and somebody else draws the letters.</p>
 <p>The input is a different story. By default, a terminal doesn't tell you which key was pressed. It tells you which character came out:</p>
-<pre>key J + English layout  -&gt;  j  -&gt;  Vim: go down
-key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
+<img class="storage" src="text-storage/keyboard.svg" width="700" height="195" alt="The J key produces j in English and Cyrillic о in Russian. Only j moves down in Vim by default." loading="lazy">
 <p>If you write only in English, you may never notice it. I switch layouts all day long, and I notice it all the time. Vim has the <a href="https://github.com/vim/vim/blob/master/runtime/doc/options.txt">langmap</a> option for that, but you have to write the whole table of letters yourself. Emacs has the same problem even in its own window: press a shortcut with the wrong layout, and it says that <code>C-ы</code> is undefined. There is a package for it, <a href="https://github.com/a13/reverse-im.el">reverse-im</a>, and its own author calls it "just a collection of hacks". Newer terminals try to fix the problem at the root. For example, the <a href="https://sw.kovidgoyal.net/kitty/keyboard-protocol/">kitty protocol</a> can report the physical key too. The same page says that programs can't even reliably tell the Esc key from the beginning of another key's code, so they have to guess by timing.</p>
 <p><b>Your own window.</b> Here you have all the freedom, and nobody draws anything for you. For smacs I took <a href="https://www.libsdl.org/">SDL</a>. I had to place every letter myself, but shortcuts with the Russian layout worked out of the box. SDL reports the key and the text separately, and somebody there had already thought about people like me. That's what a good library is: it solves problems you didn't know you had. Sublime Text went further and built <a href="https://forum.sublimetext.com/t/why-minihtml-and-not-html5/47892">its own UI toolkit</a>.</p>
 <p><b>Web.</b> Buttons, layout, fonts, everything is ready. But you pay for every layer between you and the pixels. Atom <a href="https://blog.bolinfest.com/2015/10/">moved its editor to React</a> in 2014. In February 2015, Nathan Sobo <a href="https://github.com/atom/atom/pull/5624">replaced it with manual DOM updates</a>, because "very few abstractions come without at least some overhead". Later he and his colleagues left the DOM completely and made Zed, which is <a href="https://zed.dev/blog/videogame">"rendered like a videogame"</a>. VS Code stayed on the web, but in 2017 its built-in terminal <a href="https://code.visualstudio.com/blogs/2017/10/03/terminal-renderer">moved from the DOM to canvas</a>, because sometimes the layout alone took longer than one frame.</p>
@@ -229,11 +192,7 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>Up to this point, all the complexity was inside the editor. Now let's look at it from the other side of the screen. People have had very different ideas about how to make working with text better, and here you don't argue with a data structure anymore. You argue with other people :D</p>
 <p>My first love was Vim. Its approach to navigating text blew my mind. In normal mode, keys are not letters but a language: <code>d</code> is "delete", <code>w</code> is "word", so <code>dw</code> is "delete a word". When I got used to it, I installed Vim plugins everywhere: IntelliJ, DBeaver, even Chrome.</p>
 <p>It's easy to think that modes came first and the "normal" way of editing came later. In fact, both have roots in the same editor. It was called Bravo, it was made at Xerox PARC in the 1970s, and it had modes:</p>
-<pre>              Bravo
-             /     \
-    vi (modes)     Gypsy (no modes)
-        |               |
-       Vim         Mac, Windows, almost everything</pre>
+<img class="storage" src="text-storage/bravo.svg" width="700" height="323" alt="Bravo influenced both vi and Gypsy. Vim followed vi. Gypsy influenced the Mac and Windows." loading="lazy">
 <p>Bill Joy <a href="https://web.archive.org/web/2012/http://web.cecs.pdx.edu/~kirkenda/joy84.html">said</a> that a lot of the ideas for the screen mode in vi "were stolen from a Bravo manual". He wrote vi at home, over a 300 baud modem, and <a href="https://www.theregister.com/2003/09/11/bill_joys_greatest_gift/">that's the reason</a> "you have all these funny commands". The screen was slower than your thoughts, so every key had to count.</p>
 <p>Larry Tesler and Tim Mott took the source code of the same Bravo and <a href="https://interactions.acm.org/archive/view/july-august-2012/a-personal-history-of-modeless-text-editing-and-cut-copy-paste">threw the modes out</a>. The result was Gypsy. Click and start typing, double-click to select a word, copy and paste: all of that was there in 1975. Later it influenced the Mac, Word and Windows, and now we don't even think of it as somebody's idea. It's just how computers work.</p>
 <p>So why did I fall out of love with Vim? Because you throw actions at it and then wait and hope that everything happens the way you imagined. The author of Kakoune <a href="https://kakoune.org/why-kakoune/why-kakoune.html">says it better</a>: "vi changes are made in the dark". You type <code>5dw</code>, see that it was one word too many, undo, go back and type <code>4dw</code>. To be fair, Vim can work the other way too: there is visual mode, and <code>:s</code> with the <code>c</code> flag asks you about every replacement. But that's not the main road.</p>
@@ -293,12 +252,7 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>But somebody has to choose those colors, and not everybody can or wants to do that. I think that's why some people just <a href="https://dev.to/huytd/turning-off-the-syntax-highlighter-8af">turn the highlighting off</a>. In acme there is nothing to turn off: the missing feature is the feature. In 2012 Rob Pike <a href="https://groups.google.com/g/golang-nuts/c/hJHCAaiL0so">put it</a> in his own style: "Syntax highlighting is juvenile. When I was a child, I was taught arithmetic using colored rods. I grew up and today I use monochromatic numerals." Somebody in the same thread replied that clicking mouse buttons together is juvenile too: "I grew up and today I use Emacs" :D</p>
 <p>In smacs I stopped somewhere in the middle. Only comments, strings, numbers and <code>true</code>/<code>false</code> have a color, and for me that's enough.</p>
 <p>Even this little is harder than it looks. To color the text, you have to understand it, and I didn't want to go through the whole file every time the screen is redrawn. So smacs looks only at the part you see on the screen. And what if a long comment starts above the screen?</p>
-<pre>   /* This comment starts above the screen,
- +----------------------------------------------+
- | so smacs doesn't know that it's a comment,   |
- | and draws these lines as ordinary code. */   |
- | int main(void)                               |
- +----------------------------------------------+</pre>
+<img class="storage" src="text-storage/comment.svg" width="700" height="286" alt="The opening comment marker is above the visible area. The highlighter misses it and treats the comment as code." loading="lazy">
 <p>Not a very good solution, but it will do for a home project. You can draw only the visible part of a file, but you can't understand only the visible part.</p>
 <p>Serious editors have the same problem, just on another level. For decades most of them have colored code with regular expressions. It's simple, and it works most of the time, but a regular expression doesn't understand your code, it only guesses. Sublime Text, for example, will always try to highlight something, but its idea of the code and the real code are not always the same. Then somebody has to sit down and fix it. The last time I ran into this was with Clojure: the default highlighting was simply wrong, and I fixed it by installing <a href="https://github.com/tonsky/Clojure-Sublimed">Clojure Sublimed</a>, a plugin with its own syntax, made by Prokopov again.</p>
 <p>You can go the other way and really parse the code. But parsing a whole file after every key press takes time, so many IDEs waited until you stopped typing, and the colors came late. <a href="https://github.blog/news-insights/product-news/atoms-new-parsing-system/">Tree-sitter</a> wasn't made for fun, it was made to solve exactly these problems. It appeared in Atom, and now Zed uses it too. It builds a syntax tree of your code and, when you change something, updates the tree instead of parsing everything from scratch. And it has to survive broken code, because code is broken most of the time you are writing it.</p>
@@ -309,17 +263,7 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>As a community we tried to get around this many times. One of the oldest answers is <a href="https://man.freebsd.org/cgi/man.cgi?query=ctags">ctags</a>, which came with 3BSD. A separate program goes through your code and writes a simple file: a name, and where to find it. Any editor that can read this file gets "go to definition" almost for free. But ctags doesn't really understand the code. Its own manual says that if you have two Pascal procedures with the same name in different blocks, "you lose".</p>
 <p>Then people started to take the brains out of the box and use them as one more backend. <a href="https://github.com/ervandew/eclim">Eclim</a> did it literally: it brought the features of Eclipse to Vim. <a href="https://ensime.github.io/">ENSIME</a> was a server for Scala, <a href="http://www.omnisharp.net/">OmniSharp</a> for C#, <a href="https://github.com/ocaml/merlin">Merlin</a> for OCaml. The idea was right: one smart server and many editors around it. But each of them solved the problem for its own language and in its own way, so you still had to connect every server to every editor separately.</p>
 <p>In 2016 the VS Code team, after they had <a href="https://github.com/microsoft/language-server-protocol/wiki/Protocol-History">connected two such servers</a>, OmniSharp and the TypeScript one, suggested a common protocol: the <a href="https://microsoft.github.io/language-server-protocol/overviews/lsp/overview/">Language Server Protocol</a>, or LSP. A language needs one server, an editor needs one client, and they talk to each other in JSON messages:</p>
-<pre>  editor                                      language server
-    |  I opened Main.scala, here is the text         |
-    | ---------------------------------------------&gt; |
-    |  the user changed line 12                      |
-    | ---------------------------------------------&gt; |
-    |                 there is an error on line 12   |
-    | &lt;--------------------------------------------- |
-    |  what is defined at line 40, column 8?         |
-    | ---------------------------------------------&gt; |
-    |              look at User.scala, line 3        |
-    | &lt;--------------------------------------------- |</pre>
+<img class="storage" src="text-storage/protocol.svg" width="700" height="493" alt="The editor sends an open notification and an edit. The server reports an error. The editor requests a definition and receives a file location." loading="lazy">
 <p>The nice trick is what they talk about. There are no classes, types or syntax trees in these questions and answers, only files and positions in the text. Every language has those, so the same question works for Scala, Go and Python.</p>
 <p>And what does the editor have to do? Start the server as a separate process and agree with it on what both of them can do. Tell it about every change, because while a file is open, the truth is in the editor and not on the disk. Turn a key press into a question, and turn the answer into something you can see: a jump, a list, a red line under the code. The editor still knows nothing about the language. It only knows how to ask.</p>
 
@@ -330,13 +274,7 @@ key J + Russian layout  -&gt;  о  -&gt;  Vim: what?</pre>
 <p>How wide should one level of indentation be? <a href="https://docs.kernel.org/process/coding-style.html">The coding style</a> of Linus Torvalds' Linux kernel says 8 characters, and compares people who want 4 or 2 with those who try "to define the value of PI to be 3". Ryan Fleury, who works on the RAD Debugger, <a href="https://www.twitch.tv/ryanfleury/about">says</a> he really uses 1 space. Both of them write serious C code, and both of them are sure.</p>
 <p>You can't win this argument. But why do we have it at all? Because spaces are stored in the file, so everybody who opens it has to look at the taste of its author.</p>
 <p><a href="https://4coder.handmade.network/">4coder</a>, an editor that comes from the world of game programmers, found a way around it. It's called virtual whitespace. The file doesn't have to contain any indentation. The editor looks at the brackets, understands how deep each line is, and shifts it when it draws the text. The width is just a number in your config:</p>
-<pre> in the file:         my screen:           your screen:
-
- if (ready){          if (ready){          if (ready){
- while (x &gt; 0){         while (x &gt; 0){             while (x &gt; 0){
- --x;                     --x;                             --x;
- }                      }                          }
- }                    }                    }</pre>
+<img class="storage" src="text-storage/indent.svg" width="700" height="306" alt="The file stores no indentation. Two views display the same nested loop with two or four spaces per level." loading="lazy">
 <div class="try" id="try-indent">
 <label for="w">Your indentation: <input id="w" type="range" min="1" max="8" value="4"> <output id="wo" for="w">4 spaces</output></label>
 <pre><span style="--d:0">if (ready){</span><span style="--d:1">while (x &gt; 0){</span><span style="--d:2">--x;</span><span style="--d:1">}</span><span style="--d:0">}</span></pre>

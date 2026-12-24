@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 393" width="700" height="393">
+<title>One emoji combines a facepalm, skin tone, zero width joiner, male sign and emoji variation selector. Total size is 17 UTF-8 bytes.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="393" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<rect x="22" y="23" width="186" height="46" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="115" y="54.2" fill="#8ecdbd" font-size="24">U+1F926</text>
+<text x="236" y="53.8" fill="#fbf1c7" font-size="23" text-anchor="start">Facepalm</text>
+<text x="614" y="53.8" fill="#d5c4a1" font-size="23">4 B</text>
+<rect x="22" y="82" width="186" height="46" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="115" y="113.2" fill="#8ecdbd" font-size="24">U+1F3FC</text>
+<text x="236" y="112.8" fill="#fbf1c7" font-size="23" text-anchor="start">Skin tone</text>
+<text x="614" y="112.8" fill="#d5c4a1" font-size="23">4 B</text>
+<rect x="22" y="141" width="186" height="46" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="115" y="172.2" fill="#8ecdbd" font-size="24">U+200D</text>
+<text x="236" y="171.8" fill="#fbf1c7" font-size="23" text-anchor="start">Zero width joiner</text>
+<text x="614" y="171.8" fill="#d5c4a1" font-size="23">3 B</text>
+<rect x="22" y="200" width="186" height="46" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="115" y="231.2" fill="#8ecdbd" font-size="24">U+2642</text>
+<text x="236" y="230.8" fill="#fbf1c7" font-size="23" text-anchor="start">Male sign</text>
+<text x="614" y="230.8" fill="#d5c4a1" font-size="23">3 B</text>
+<rect x="22" y="259" width="186" height="46" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="115" y="290.2" fill="#8ecdbd" font-size="24">U+FE0F</text>
+<text x="236" y="289.8" fill="#fbf1c7" font-size="23" text-anchor="start">Emoji style</text>
+<text x="614" y="289.8" fill="#d5c4a1" font-size="23">3 B</text>
+<text x="350" y="359.5" fill="#fabd2f" font-size="25">🤦🏼‍♂️   5 code points · 17 bytes</text>
+</g>
+</svg>

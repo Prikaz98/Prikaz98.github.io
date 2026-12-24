@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" width="700" height="240">
+<title>In UTF-8, h takes one byte, Cyrillic п takes two, and the facepalm emoji takes four.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="240" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="65" y="59.9" fill="#fbf1c7" font-size="32">h</text>
+<path d="M109 49 L161 49" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="178.5" y="25" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="211" y="56.8" fill="#8ecdbd" font-size="23">68</text>
+<text x="574" y="57.2" fill="#d5c4a1" font-size="24">1 byte</text>
+<text x="65" y="130.9" fill="#fbf1c7" font-size="32">п</text>
+<path d="M109 120 L161 120" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="178.5" y="96" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="211" y="127.8" fill="#8ecdbd" font-size="23">D0</text>
+<rect x="247.5" y="96" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="280" y="127.8" fill="#8ecdbd" font-size="23">BF</text>
+<text x="574" y="128.2" fill="#d5c4a1" font-size="24">2 bytes</text>
+<text x="65" y="201.9" fill="#fbf1c7" font-size="32">🤦</text>
+<path d="M109 191 L161 191" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="178.5" y="167" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="211" y="198.8" fill="#8ecdbd" font-size="23">F0</text>
+<rect x="247.5" y="167" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="280" y="198.8" fill="#8ecdbd" font-size="23">9F</text>
+<rect x="316.5" y="167" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="349" y="198.8" fill="#8ecdbd" font-size="23">A4</text>
+<rect x="385.5" y="167" width="65" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="418" y="198.8" fill="#8ecdbd" font-size="23">A6</text>
+<text x="574" y="199.2" fill="#d5c4a1" font-size="24">4 bytes</text>
+</g>
+</svg>

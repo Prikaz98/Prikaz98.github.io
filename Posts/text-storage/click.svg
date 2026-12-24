@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 225" width="700" height="225">
+<title>A click past hi places the cursor two rows too low, at the same column on the third line.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="225" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="52" y="57.5" fill="#fbf1c7" font-size="28" text-anchor="start">hi</text>
+<text x="52" y="122.5" fill="#fbf1c7" font-size="28" text-anchor="start">short</text>
+<text x="52" y="187.5" fill="#fbf1c7" font-size="28" text-anchor="start">this is a long line</text>
+<text x="229" y="60.9" fill="#fabd2f" font-size="38">×</text>
+<path d="M229 77 L229 151" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="217" y="158.5" width="24" height="39" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="423" y="56.2" fill="#fabd2f" font-size="24" text-anchor="start">Click</text>
+<text x="423" y="186.2" fill="#fabd2f" font-size="24" text-anchor="start">Cursor</text>
+</g>
+</svg>

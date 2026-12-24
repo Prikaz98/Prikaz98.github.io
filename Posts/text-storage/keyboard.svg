@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 195" width="700" height="195">
+<title>The J key produces j in English and Cyrillic о in Russian. Only j moves down in Vim by default.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="195" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<rect x="28" y="28" width="60" height="54" rx="7" fill="#d5c4a1" fill-opacity=".09" stroke="#d5c4a1" stroke-width="2"/>
+<text x="58" y="63.8" fill="#d5c4a1" font-size="26">J</text>
+<text x="180" y="62.8" fill="#fbf1c7" font-size="23">English</text>
+<path d="M250 55 L303 55" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="318" y="28" width="64" height="54" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="350" y="63.8" fill="#8ecdbd" font-size="26">j</text>
+<path d="M395 55 L450 55" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="563" y="62.8" fill="#8ecdbd" font-size="23">Move down</text>
+<rect x="28" y="113" width="60" height="54" rx="7" fill="#d5c4a1" fill-opacity=".09" stroke="#d5c4a1" stroke-width="2"/>
+<text x="58" y="148.8" fill="#d5c4a1" font-size="26">J</text>
+<text x="180" y="147.8" fill="#fbf1c7" font-size="23">Russian</text>
+<path d="M250 140 L303 140" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="318" y="113" width="64" height="54" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="350" y="148.8" fill="#fabd2f" font-size="26">о</text>
+<path d="M395 140 L450 140" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="563" y="147.8" fill="#fabd2f" font-size="23">No mapping</text>
+</g>
+</svg>

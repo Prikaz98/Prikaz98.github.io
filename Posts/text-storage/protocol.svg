@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 493" width="700" height="493">
+<title>The editor sends an open notification and an edit. The server reports an error. The editor requests a definition and receives a file location.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="493" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<rect x="20" y="18" width="176" height="54" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="108" y="53.8" fill="#8ecdbd" font-size="26">Editor</text>
+<rect x="422" y="18" width="260" height="54" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="552" y="53.2" fill="#c2bcfa" font-size="24">Language server</text>
+<path d="M108 75V475" stroke="#837b70" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M552 75V475" stroke="#837b70" stroke-dasharray="6 6" stroke-width="2"/>
+<text x="330" y="121.2" fill="#fbf1c7" font-size="24">Open Main.scala</text>
+<path d="M108 142 L552 142" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="330" y="199.2" fill="#fbf1c7" font-size="24">Edit line 12</text>
+<path d="M108 220 L552 220" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="330" y="277.2" fill="#fbf1c7" font-size="24">Error on line 12</text>
+<path d="M552 298 L108 298" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="330" y="355.2" fill="#fbf1c7" font-size="24">Definition at 40, 8?</text>
+<path d="M108 376 L552 376" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="330" y="433.2" fill="#fbf1c7" font-size="24">User.scala, line 3</text>
+<path d="M552 454 L108 454" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 230" width="700" height="230">
+<title>Typing ! fills the first of four empty cells. The newline and linkedin stay in place.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="230" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="350" y="39.8" fill="#d5c4a1" font-size="23">Before · 4 empty cells</text>
+<rect x="28" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="44" y="87.5" fill="#8ecdbd" font-size="25">h</text>
+<rect x="64" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="80" y="87.5" fill="#8ecdbd" font-size="25">e</text>
+<rect x="100" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="116" y="87.5" fill="#8ecdbd" font-size="25">l</text>
+<rect x="136" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="152" y="87.5" fill="#8ecdbd" font-size="25">l</text>
+<rect x="172" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="188" y="87.5" fill="#8ecdbd" font-size="25">o</text>
+<rect x="208" y="54" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="244" y="54" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="280" y="54" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="316" y="54" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="352" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="368" y="86.1" fill="#8ecdbd" font-size="21">\n</text>
+<rect x="388" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="404" y="87.5" fill="#8ecdbd" font-size="25">l</text>
+<rect x="424" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="440" y="87.5" fill="#8ecdbd" font-size="25">i</text>
+<rect x="460" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="476" y="87.5" fill="#8ecdbd" font-size="25">n</text>
+<rect x="496" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="512" y="87.5" fill="#8ecdbd" font-size="25">k</text>
+<rect x="532" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="548" y="87.5" fill="#8ecdbd" font-size="25">e</text>
+<rect x="568" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="584" y="87.5" fill="#8ecdbd" font-size="25">d</text>
+<rect x="604" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="620" y="87.5" fill="#8ecdbd" font-size="25">i</text>
+<rect x="640" y="54" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="656" y="87.5" fill="#8ecdbd" font-size="25">n</text>
+<text x="350" y="141.8" fill="#d5c4a1" font-size="23">After · 3 empty cells</text>
+<rect x="28" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="44" y="189.5" fill="#8ecdbd" font-size="25">h</text>
+<rect x="64" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="80" y="189.5" fill="#8ecdbd" font-size="25">e</text>
+<rect x="100" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="116" y="189.5" fill="#8ecdbd" font-size="25">l</text>
+<rect x="136" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="152" y="189.5" fill="#8ecdbd" font-size="25">l</text>
+<rect x="172" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="188" y="189.5" fill="#8ecdbd" font-size="25">o</text>
+<rect x="208" y="156" width="32" height="50" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="224" y="189.5" fill="#fabd2f" font-size="25">!</text>
+<rect x="244" y="156" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="280" y="156" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="316" y="156" width="32" height="50" rx="7" fill="#837b70" fill-opacity=".09" stroke="#837b70" stroke-width="2"/>
+<rect x="352" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="368" y="188.1" fill="#8ecdbd" font-size="21">\n</text>
+<rect x="388" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="404" y="189.5" fill="#8ecdbd" font-size="25">l</text>
+<rect x="424" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="440" y="189.5" fill="#8ecdbd" font-size="25">i</text>
+<rect x="460" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="476" y="189.5" fill="#8ecdbd" font-size="25">n</text>
+<rect x="496" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="512" y="189.5" fill="#8ecdbd" font-size="25">k</text>
+<rect x="532" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="548" y="189.5" fill="#8ecdbd" font-size="25">e</text>
+<rect x="568" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="584" y="189.5" fill="#8ecdbd" font-size="25">d</text>
+<rect x="604" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="620" y="189.5" fill="#8ecdbd" font-size="25">i</text>
+<rect x="640" y="156" width="32" height="50" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="656" y="189.5" fill="#8ecdbd" font-size="25">n</text>
+</g>
+</svg>

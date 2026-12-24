@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 152" width="700" height="152">
+<title>The hello! node links to linkedin. The previous link points back to hello!.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="152" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<rect x="33" y="49" width="230" height="54" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="148" y="84.8" fill="#8ecdbd" font-size="26">hello<tspan fill="#fabd2f">!</tspan></text>
+<rect x="437" y="49" width="230" height="54" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="552" y="84.8" fill="#8ecdbd" font-size="26">linkedin</text>
+<path d="M275 58 L425 58" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M425 94 L275 94" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+<text x="350" y="37.5" fill="#d5c4a1" font-size="22">next</text>
+<text x="350" y="129.5" fill="#d5c4a1" font-size="22">previous</text>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 334" width="700" height="334">
+<title>The tab at byte 0 spans four cells. д and а start at bytes 1 and 3 and fill cells 4 and 5. Byte 5 starts a new line.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="334" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="115" y="43.8" fill="#d5c4a1" font-size="23">Byte offset</text>
+<text x="330" y="43.8" fill="#d5c4a1" font-size="23">UTF-8</text>
+<text x="537" y="43.8" fill="#d5c4a1" font-size="23">Text</text>
+<text x="115" y="91.8" fill="#fbf1c7" font-size="26">0</text>
+<text x="330" y="91.8" fill="#8ecdbd" font-size="26">09</text>
+<text x="537" y="91.8" fill="#fabd2f" font-size="26">\t</text>
+<text x="115" y="131.8" fill="#fbf1c7" font-size="26">1</text>
+<text x="330" y="131.8" fill="#8ecdbd" font-size="26">D0 B4</text>
+<text x="537" y="131.8" fill="#fbf1c7" font-size="26">д</text>
+<text x="115" y="171.8" fill="#fbf1c7" font-size="26">3</text>
+<text x="330" y="171.8" fill="#8ecdbd" font-size="26">D0 B0</text>
+<text x="537" y="171.8" fill="#fbf1c7" font-size="26">а</text>
+<text x="115" y="211.8" fill="#fbf1c7" font-size="26">5</text>
+<text x="330" y="211.8" fill="#8ecdbd" font-size="26">0A</text>
+<text x="537" y="211.8" fill="#fbf1c7" font-size="26">\n</text>
+<rect x="90" y="252" width="344" height="54" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="262" y="287.8" fill="#fabd2f" font-size="26">tab · 4 cells</text>
+<rect x="439" y="255" width="84" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="481" y="286.8" fill="#8ecdbd" font-size="23">д</text>
+<rect x="527" y="255" width="84" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="569" y="286.8" fill="#8ecdbd" font-size="23">а</text>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 286" width="700" height="286">
+<title>The opening comment marker is above the visible area. The highlighter misses it and treats the comment as code.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="286" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="43" y="49.1" fill="#d5c4a1" font-size="21" text-anchor="start">/* This comment starts above the screen,</text>
+<rect x="25" y="91" width="650" height="170" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="43" y="139.1" fill="#fbf1c7" font-size="21" text-anchor="start">so smacs doesn't know that it's a comment,</text>
+<text x="43" y="184.1" fill="#fbf1c7" font-size="21" text-anchor="start">and draws these lines as ordinary code. */</text>
+<text x="43" y="229.1" fill="#fabd2f" font-size="21" text-anchor="start">int main(void)</text>
+</g>
+</svg>

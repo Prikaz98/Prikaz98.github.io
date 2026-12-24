@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 258" width="700" height="258">
+<title>Without wrapping, ng line extends outside the window. With wrapping, it occupies a second row before end.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="258" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<text x="165" y="47.8" fill="#d5c4a1" font-size="26">Wrap off</text>
+<rect x="44" y="77" width="242" height="154" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="60" y="119.2" fill="#fbf1c7" font-size="24" text-anchor="start">this is a lo</text>
+<text x="60" y="161.2" fill="#fbf1c7" font-size="24" text-anchor="start">end</text>
+<text x="535" y="47.8" fill="#d5c4a1" font-size="26">Wrap on</text>
+<rect x="414" y="77" width="242" height="154" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="430" y="119.2" fill="#fbf1c7" font-size="24" text-anchor="start">this is a lo</text>
+<text x="430" y="161.2" fill="#fabd2f" font-size="24" text-anchor="start">ng line</text>
+<text x="430" y="203.2" fill="#fbf1c7" font-size="24" text-anchor="start">end</text>
+<text x="286" y="118.5" fill="#fabd2f" font-size="22" text-anchor="start">ng line</text>
+</g>
+</svg>

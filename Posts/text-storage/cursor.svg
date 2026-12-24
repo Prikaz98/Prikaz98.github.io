@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 289" width="700" height="289">
+<title>Byte offset 3 falls after hel in hello but between D1 and 80 in the Cyrillic letter р in привет.</title>
+<defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
+<rect width="700" height="289" fill="#282828" rx="14"/>
+<g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
+<rect x="78" y="26" width="42" height="44" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="99" y="56.2" fill="#8ecdbd" font-size="24">h</text>
+<rect x="124" y="26" width="42" height="44" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="145" y="56.2" fill="#8ecdbd" font-size="24">e</text>
+<rect x="170" y="26" width="42" height="44" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="191" y="56.2" fill="#8ecdbd" font-size="24">l</text>
+<rect x="216" y="26" width="42" height="44" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="237" y="56.2" fill="#8ecdbd" font-size="24">l</text>
+<rect x="262" y="26" width="42" height="44" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="283" y="56.2" fill="#8ecdbd" font-size="24">o</text>
+<rect x="78" y="155" width="88" height="44" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="122" y="185.2" fill="#c2bcfa" font-size="24">п</text>
+<rect x="78" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="99" y="242.8" fill="#8ecdbd" font-size="23">D0</text>
+<rect x="124" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="145" y="242.8" fill="#8ecdbd" font-size="23">BF</text>
+<rect x="170" y="155" width="88" height="44" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="214" y="185.2" fill="#c2bcfa" font-size="24">р</text>
+<rect x="170" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="191" y="242.8" fill="#8ecdbd" font-size="23">D1</text>
+<rect x="216" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="237" y="242.8" fill="#8ecdbd" font-size="23">80</text>
+<rect x="262" y="155" width="88" height="44" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="306" y="185.2" fill="#c2bcfa" font-size="24">и</text>
+<rect x="262" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="283" y="242.8" fill="#8ecdbd" font-size="23">D0</text>
+<rect x="308" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="329" y="242.8" fill="#8ecdbd" font-size="23">B8</text>
+<rect x="354" y="155" width="88" height="44" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="398" y="185.2" fill="#c2bcfa" font-size="24">в</text>
+<rect x="354" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="375" y="242.8" fill="#8ecdbd" font-size="23">D0</text>
+<rect x="400" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="421" y="242.8" fill="#8ecdbd" font-size="23">B2</text>
+<rect x="446" y="155" width="88" height="44" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="490" y="185.2" fill="#c2bcfa" font-size="24">е</text>
+<rect x="446" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="467" y="242.8" fill="#8ecdbd" font-size="23">D0</text>
+<rect x="492" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="513" y="242.8" fill="#8ecdbd" font-size="23">B5</text>
+<rect x="538" y="155" width="88" height="44" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="582" y="185.2" fill="#c2bcfa" font-size="24">т</text>
+<rect x="538" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="559" y="242.8" fill="#8ecdbd" font-size="23">D1</text>
+<rect x="584" y="211" width="42" height="48" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="605" y="242.8" fill="#8ecdbd" font-size="23">82</text>
+<path d="M214 22V151M214 201V266" stroke="#fabd2f" stroke-width="4"/>
+<text x="355" y="56.2" fill="#fabd2f" font-size="24" text-anchor="start">After 3 bytes</text>
+<text x="250" y="119.8" fill="#fabd2f" font-size="23" text-anchor="start">Same offset, inside р</text>
+<path d="M243 112 L220 112" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
+</g>
+</svg>
