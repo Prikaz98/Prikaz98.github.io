@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 273" width="700" height="273">
-<title>The root counts two lines. The first block holds hello! and the second holds linkedin.</title>
+<title>The root counts two lines. The first block holds hello! and the second holds world.</title>
 <defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
 <rect width="700" height="273" fill="#282828" rx="14"/>
 <g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
@@ -12,6 +12,6 @@
 <path d="M350 78 L524 131" stroke="#d5c4a1" stroke-width="3" marker-end="url(#tip)"/>
 <rect x="391.5" y="138" width="265" height="110" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
 <text x="524" y="174.1" fill="#d5c4a1" font-size="21">Block 2 · 1 line</text>
-<text x="524" y="223.8" fill="#8ecdbd" font-size="26">linkedin</text>
+<text x="524" y="223.8" fill="#8ecdbd" font-size="26">world</text>
 </g>
 </svg>

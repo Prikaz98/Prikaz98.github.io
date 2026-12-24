@@ -33,7 +33,7 @@
   font: 17px/1.6 monospace;
 }
 .demo textarea { resize: vertical; caret-color: #fabd2f; }
-.demo .cells { display: grid; grid-template-columns: repeat(18, 1fr); gap: 2px; }
+.demo .cells { display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; }
 .demo .cells span { border: 1px solid #8ecdbd; text-align: center; border-radius: 3px; }
 .demo .cells span:empty { border: 1px dashed #a89984; }
 .demo .cells .moved, .demo mark { background: #fabd2f; color: #282828; }
@@ -45,7 +45,7 @@
 .demo .editors em { background: #8ecdbd; color: #282828; font-style: normal; }
 .demo kbd { font: inherit; padding: 0 .4em; border: 1px solid #a89984; border-radius: 4px; }
 @media (max-width: 520px) {
-  .demo .cells { grid-template-columns: repeat(9, 1fr); }
+  .demo .cells { grid-template-columns: repeat(5, 1fr); }
 }
 @media print { .demo:not([hidden]) { display: none; } }
 

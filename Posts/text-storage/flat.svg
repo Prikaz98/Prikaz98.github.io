@@ -1,51 +1,42 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" width="700" height="190">
-<title>One array holds hello, a newline at offset 5, and linkedin. The line ranges exclude the end offset.</title>
+<title>One array holds hello, a newline at offset 5, and world. The line ranges exclude the end offset.</title>
 <defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="#d5c4a1"/></marker></defs>
 <rect width="700" height="190" fill="#282828" rx="14"/>
 <g font-family="DejaVu Sans Mono, monospace" text-anchor="middle">
-<text x="51" y="38.8" fill="#d5c4a1" font-size="20">0</text>
-<rect x="30" y="60" width="42" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
-<text x="51" y="94.2" fill="#8ecdbd" font-size="24">h</text>
-<text x="97" y="38.8" fill="#d5c4a1" font-size="20">1</text>
-<rect x="76" y="60" width="42" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
-<text x="97" y="94.2" fill="#8ecdbd" font-size="24">e</text>
-<text x="143" y="38.8" fill="#d5c4a1" font-size="20">2</text>
-<rect x="122" y="60" width="42" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
-<text x="143" y="94.2" fill="#8ecdbd" font-size="24">l</text>
-<text x="189" y="38.8" fill="#d5c4a1" font-size="20">3</text>
-<rect x="168" y="60" width="42" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
-<text x="189" y="94.2" fill="#8ecdbd" font-size="24">l</text>
-<text x="235" y="38.8" fill="#d5c4a1" font-size="20">4</text>
-<rect x="214" y="60" width="42" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
-<text x="235" y="94.2" fill="#8ecdbd" font-size="24">o</text>
-<text x="281" y="38.8" fill="#d5c4a1" font-size="20">5</text>
-<rect x="260" y="60" width="42" height="52" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
-<text x="281" y="94.2" fill="#fabd2f" font-size="24">\n</text>
-<text x="327" y="38.8" fill="#d5c4a1" font-size="20">6</text>
-<rect x="306" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="327" y="94.2" fill="#c2bcfa" font-size="24">l</text>
-<text x="373" y="38.8" fill="#d5c4a1" font-size="20">7</text>
-<rect x="352" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="373" y="94.2" fill="#c2bcfa" font-size="24">i</text>
-<text x="419" y="38.8" fill="#d5c4a1" font-size="20">8</text>
-<rect x="398" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="419" y="94.2" fill="#c2bcfa" font-size="24">n</text>
-<text x="465" y="38.8" fill="#d5c4a1" font-size="20">9</text>
-<rect x="444" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="465" y="94.2" fill="#c2bcfa" font-size="24">k</text>
-<text x="511" y="38.8" fill="#d5c4a1" font-size="20">10</text>
-<rect x="490" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="511" y="94.2" fill="#c2bcfa" font-size="24">e</text>
-<text x="557" y="38.8" fill="#d5c4a1" font-size="20">11</text>
-<rect x="536" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="557" y="94.2" fill="#c2bcfa" font-size="24">d</text>
-<text x="603" y="38.8" fill="#d5c4a1" font-size="20">12</text>
-<rect x="582" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="603" y="94.2" fill="#c2bcfa" font-size="24">i</text>
-<text x="649" y="38.8" fill="#d5c4a1" font-size="20">13</text>
-<rect x="628" y="60" width="42" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
-<text x="649" y="94.2" fill="#c2bcfa" font-size="24">n</text>
-<text x="143" y="160.8" fill="#8ecdbd" font-size="26">[0, 5)</text>
-<text x="488" y="160.8" fill="#c2bcfa" font-size="26">[6, 14)</text>
+<text x="60" y="38.8" fill="#d5c4a1" font-size="20">0</text>
+<rect x="33" y="60" width="54" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="60" y="94.2" fill="#8ecdbd" font-size="24">h</text>
+<text x="118" y="38.8" fill="#d5c4a1" font-size="20">1</text>
+<rect x="91" y="60" width="54" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="118" y="94.2" fill="#8ecdbd" font-size="24">e</text>
+<text x="176" y="38.8" fill="#d5c4a1" font-size="20">2</text>
+<rect x="149" y="60" width="54" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="176" y="94.2" fill="#8ecdbd" font-size="24">l</text>
+<text x="234" y="38.8" fill="#d5c4a1" font-size="20">3</text>
+<rect x="207" y="60" width="54" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="234" y="94.2" fill="#8ecdbd" font-size="24">l</text>
+<text x="292" y="38.8" fill="#d5c4a1" font-size="20">4</text>
+<rect x="265" y="60" width="54" height="52" rx="7" fill="#8ecdbd" fill-opacity=".09" stroke="#8ecdbd" stroke-width="2"/>
+<text x="292" y="94.2" fill="#8ecdbd" font-size="24">o</text>
+<text x="350" y="38.8" fill="#d5c4a1" font-size="20">5</text>
+<rect x="323" y="60" width="54" height="52" rx="7" fill="#fabd2f" fill-opacity=".09" stroke="#fabd2f" stroke-width="2"/>
+<text x="350" y="94.2" fill="#fabd2f" font-size="24">\n</text>
+<text x="408" y="38.8" fill="#d5c4a1" font-size="20">6</text>
+<rect x="381" y="60" width="54" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="408" y="94.2" fill="#c2bcfa" font-size="24">w</text>
+<text x="466" y="38.8" fill="#d5c4a1" font-size="20">7</text>
+<rect x="439" y="60" width="54" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="466" y="94.2" fill="#c2bcfa" font-size="24">o</text>
+<text x="524" y="38.8" fill="#d5c4a1" font-size="20">8</text>
+<rect x="497" y="60" width="54" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="524" y="94.2" fill="#c2bcfa" font-size="24">r</text>
+<text x="582" y="38.8" fill="#d5c4a1" font-size="20">9</text>
+<rect x="555" y="60" width="54" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="582" y="94.2" fill="#c2bcfa" font-size="24">l</text>
+<text x="640" y="38.8" fill="#d5c4a1" font-size="20">10</text>
+<rect x="613" y="60" width="54" height="52" rx="7" fill="#c2bcfa" fill-opacity=".09" stroke="#c2bcfa" stroke-width="2"/>
+<text x="640" y="94.2" fill="#c2bcfa" font-size="24">d</text>
+<text x="176" y="160.8" fill="#8ecdbd" font-size="26">[0, 5)</text>
+<text x="524" y="160.8" fill="#c2bcfa" font-size="26">[6, 11)</text>
 </g>
 </svg>

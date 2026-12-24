@@ -100,35 +100,35 @@
 <h3 id="data-organization"><a class="anchor" href="#data-organization">Data Organization</a></h3>
 <p>What can be simpler than storing text? It's just a sequence of characters. That's what I thought when I started writing my own toy editor, <a href="https://github.com/Prikaz98/smacs">smacs</a>.</p>
 <p>My first idea looked absolutely logical: text is a two-dimensional array. The first index is the line number, so I can jump to any line and change only that line.</p>
-<img class="storage" src="text-storage/lines.svg" width="700" height="223" alt="Two arrays store hello and linkedin separately. Each cell holds one ASCII character." loading="lazy">
+<img class="storage" src="text-storage/lines.svg" width="700" height="223" alt="Two arrays store hello and world separately. Each cell holds one ASCII character." loading="lazy">
 <p>Jumping to a line was easy. Everything else was not. Inserting and deleting meant moving arrays around all the time, and pressing Enter in the middle of a line meant splitting one array into two. I gave up on it quite quickly and took the most boring option: one flat array, plus the start and end of every line.</p>
-<img class="storage" src="text-storage/flat.svg" width="700" height="190" alt="One array holds hello, a newline at offset 5, and linkedin. The line ranges exclude the end offset." loading="lazy">
+<img class="storage" src="text-storage/flat.svg" width="700" height="190" alt="One array holds hello, a newline at offset 5, and world. The line ranges exclude the end offset." loading="lazy">
 <p>It's simple, and it works. But simple is not free. After every edit, smacs scans the whole file again to find the lines. For a small C file, who cares? For a huge log, that's a lot of work for one typed character.</p>
 <p>So what do real editors do? Let's take the same text and type <code>!</code> after <code>hello</code>.</p>
 <p><b>Array of lines.</b> My first idea, done properly. Only one line changes, the others stay where they are.</p>
-<img class="storage" src="text-storage/array.svg" width="700" height="170" alt="Array entries 0 and 1 point to hello! and linkedin. Only line 0 changes." loading="lazy">
+<img class="storage" src="text-storage/array.svg" width="700" height="170" alt="Array entries 0 and 1 point to hello! and world. Only line 0 changes." loading="lazy">
 <p><b>Linked list of lines.</b> Each line knows its neighbors. Adding a line is cheap because you only change a few links. Finding line 100,000 is not, because you have to walk there.</p>
-<img class="storage" src="text-storage/list.svg" width="700" height="152" alt="The hello! node links to linkedin. The previous link points back to hello!." loading="lazy">
+<img class="storage" src="text-storage/list.svg" width="700" height="152" alt="The hello! node links to world. The previous link points back to hello!." loading="lazy">
 <p><b>Gap buffer.</b> One flat array with a hole at the place where you edit. Typing fills the hole, so nothing else moves. The price comes when you jump far away and start typing there: the hole has to move with you.</p>
-<img class="storage" src="text-storage/gap.svg" width="700" height="230" alt="Typing ! fills the first of four empty cells. The newline and linkedin stay in place." loading="lazy">
+<img class="storage" src="text-storage/gap.svg" width="700" height="230" alt="Typing ! fills the first of four empty cells. The newline and world stay in place." loading="lazy">
 <section class="demo" id="gap-demo" hidden>
   <strong>Move the gap</strong>
-  <label for="gap-text">Type ! after hello. Then click before linkedin and type again.</label>
-  <textarea id="gap-text" rows="2" maxlength="18" spellcheck="false" autocapitalize="off">hello
-linkedin</textarea>
+  <label for="gap-text">Type ! after hello. Then click before world and type again.</label>
+  <textarea id="gap-text" rows="2" maxlength="15" spellcheck="false" autocapitalize="off">hello
+world</textarea>
   <div class="cells" aria-hidden="true"></div>
-  <small>18 ASCII bytes. Blank cells form the gap. Gold marks copied bytes. ↵ means newline.</small>
+  <small>15 ASCII bytes. Blank cells form the gap. Gold marks copied bytes. ↵ means newline.</small>
   <div class="controls"><button>Reset</button><output></output></div>
 </section>
 <p><b>Piece table.</b> The original text is never touched. Everything you type goes to the end of a second buffer, and a list of pieces says how to put the document together.</p>
-<img class="storage" src="text-storage/pieces.svg" width="700" height="342" alt="Take 5 characters from original offset 0, then ! from add offset 0, then 9 characters from original offset 5." loading="lazy">
+<img class="storage" src="text-storage/pieces.svg" width="700" height="342" alt="Take 5 characters from original offset 0, then ! from add offset 0, then 6 characters from original offset 5." loading="lazy">
 <p><b>Rope.</b> A tree with small chunks of text in the leaves. The nodes above keep totals, such as the number of characters and line breaks, so the editor can find any position without reading everything.</p>
-<img class="storage" src="text-storage/rope.svg" width="700" height="260" alt="The left leaf contains hello! and a newline. The right leaf contains linkedin. Together they hold 15 characters and one line break." loading="lazy">
+<img class="storage" src="text-storage/rope.svg" width="700" height="260" alt="The left leaf contains hello! and a newline. The right leaf contains world. Together they hold 12 characters and one line break." loading="lazy">
 <section class="demo" id="rope-demo" hidden>
   <strong>Follow a character through the rope</strong>
-  <label for="rope-text">Type at the end of linkedin to split its full leaf. Each leaf holds up to 8 characters.</label>
+  <label for="rope-text">Type four characters after world to split the leaf. Each leaf holds up to 8 characters.</label>
   <textarea id="rope-text" maxlength="32" rows="2" spellcheck="false" autocapitalize="off">hello!
-linkedin</textarea>
+world</textarea>
   <div class="controls">
     <label for="rope-index">Look up</label>
     <input id="rope-index" type="range" min="0" value="7">
@@ -141,7 +141,7 @@ linkedin</textarea>
   <small>Gold traces the lookup. Each circle counts the characters below it. ↵ marks a newline and · marks a space. Try up to 32 ASCII characters.</small>
 </section>
 <p><b>Tree of blocks.</b> A leaf can hold several lines. The branches store line counts so the editor can skip whole blocks when it looks for a line. For this example, imagine that each block holds just one line.</p>
-<img class="storage" src="text-storage/blocks.svg" width="700" height="273" alt="The root counts two lines. The first block holds hello! and the second holds linkedin." loading="lazy">
+<img class="storage" src="text-storage/blocks.svg" width="700" height="273" alt="The root counts two lines. The first block holds hello! and the second holds world." loading="lazy">
 <p>If you want to see how it looks in real life, pick an editor and read its source code:</p>
 <div class="table"><table>
 <thead><tr><th scope="col">Approach</th><th scope="col">Editors</th></tr></thead>
