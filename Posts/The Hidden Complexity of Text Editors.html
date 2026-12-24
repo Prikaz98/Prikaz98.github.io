@@ -52,6 +52,9 @@
       img.storage { padding: 0; margin: 1em auto .5em; width: 100%; }
     </style>
     <link rel="stylesheet" href="../reading.css">
+    <link rel="stylesheet" href="editor-demos.css">
+    <script src="editor-demos.js" defer></script>
+    <script src="rope.js" defer></script>
   </head>
   <body>
     <div class="content" id="note">
@@ -108,10 +111,35 @@
 <img class="storage" src="text-storage/list.svg" width="700" height="152" alt="The hello! node links to linkedin. The previous link points back to hello!." loading="lazy">
 <p><b>Gap buffer.</b> One flat array with a hole at the place where you edit. Typing fills the hole, so nothing else moves. The price comes when you jump far away and start typing there: the hole has to move with you.</p>
 <img class="storage" src="text-storage/gap.svg" width="700" height="230" alt="Typing ! fills the first of four empty cells. The newline and linkedin stay in place." loading="lazy">
+<section class="demo" id="gap-demo" hidden>
+  <strong>Move the gap</strong>
+  <label for="gap-text">Type ! after hello. Then click before linkedin and type again.</label>
+  <textarea id="gap-text" rows="2" maxlength="18" spellcheck="false" autocapitalize="off">hello
+linkedin</textarea>
+  <div class="cells" aria-hidden="true"></div>
+  <small>18 ASCII bytes. Blank cells form the gap. Gold marks copied bytes. ↵ means newline.</small>
+  <div class="controls"><button>Reset</button><output></output></div>
+</section>
 <p><b>Piece table.</b> The original text is never touched. Everything you type goes to the end of a second buffer, and a list of pieces says how to put the document together.</p>
 <img class="storage" src="text-storage/pieces.svg" width="700" height="342" alt="Take 5 characters from original offset 0, then ! from add offset 0, then 9 characters from original offset 5." loading="lazy">
 <p><b>Rope.</b> A tree with small chunks of text in the leaves. The nodes above keep totals, such as the number of characters and line breaks, so the editor can find any position without reading everything.</p>
 <img class="storage" src="text-storage/rope.svg" width="700" height="260" alt="The left leaf contains hello! and a newline. The right leaf contains linkedin. Together they hold 15 characters and one line break." loading="lazy">
+<section class="demo" id="rope-demo" hidden>
+  <strong>Follow a character through the rope</strong>
+  <label for="rope-text">Type at the end of linkedin to split its full leaf. Each leaf holds up to 8 characters.</label>
+  <textarea id="rope-text" maxlength="32" rows="2" spellcheck="false" autocapitalize="off">hello!
+linkedin</textarea>
+  <div class="controls">
+    <label for="rope-index">Look up</label>
+    <input id="rope-index" type="range" min="0" value="7">
+    <button type="button">Reset</button>
+  </div>
+  <div class="rope-view" tabindex="0" role="region" aria-label="Rope tree">
+    <svg role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <output for="rope-index rope-text"></output>
+  <small>Gold traces the lookup. Each circle counts the characters below it. ↵ marks a newline and · marks a space. Try up to 32 ASCII characters.</small>
+</section>
 <p><b>Tree of blocks.</b> A leaf can hold several lines. The branches store line counts so the editor can skip whole blocks when it looks for a line. For this example, imagine that each block holds just one line.</p>
 <img class="storage" src="text-storage/blocks.svg" width="700" height="273" alt="The root counts two lines. The first block holds hello! and the second holds linkedin." loading="lazy">
 <p>If you want to see how it looks in real life, pick an editor and read its source code:</p>
@@ -152,6 +180,17 @@
 <p>OK, let's say you did all of that. Now delete this: 🤦🏼‍♂️</p>
 <p>For you it's one character. For Unicode it's five code points, 17 bytes in total:</p>
 <img class="storage" src="text-storage/cluster.svg" width="700" height="393" alt="One emoji combines a facepalm, skin tone, zero width joiner, male sign and emoji variation selector. Total size is 17 UTF-8 bytes." loading="lazy">
+<section class="demo" id="unicode-demo" hidden>
+  <strong>How many times will you press Backspace?</strong>
+  <label>Delete one <select><option>byte</option><option>code point</option><option>grapheme cluster</option></select></label>
+  <div class="glyph"></div>
+  <small>UTF-8 bytes</small>
+  <div class="bytes"></div>
+  <small>Complete code points</small>
+  <div class="points"></div>
+  <div class="controls"><button>Backspace</button><button>Reset</button></div>
+  <output></output>
+</section>
 <p>In smacs you have to press Backspace five times to get rid of it, and the poor guy falls apart piece by piece. The correct unit here is called a grapheme cluster, and <a href="https://www.unicode.org/reports/tr29/">the rules for finding it</a> are a separate document of the Unicode standard.</p>
 <p>So "what is one character?" is a real question, and a byte is the wrong answer. A code point is the wrong answer too.</p>
 <p>If you want to dig deeper:</p>
@@ -205,6 +244,13 @@
 <tr><td>Sublime Text</td><td>no</td><td>target, then action</td></tr>
 <tr><td>Emacs</td><td>no</td><td>mostly target, then action</td></tr>
 </tbody></table></div>
+<section class="demo" id="word-demo" hidden>
+  <strong>Delete the first word</strong>
+  <small>Each dot marks a space. Gold marks the cursor. Green shows the selection.</small>
+  <div class="editors"></div>
+  <div class="controls"><button>Next step</button><button>Reset</button></div>
+  <output></output>
+</section>
 <p>I think Helix got it right: first you see the target, then you act on it. But I like it even more without modes, when I'm in a constant loop with the editor: change it here, and here, and here, and see every step. That's how <a href="https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html">multiple cursors</a> work in Sublime Text, and that's how <code>query-replace</code> works in Emacs.</p>
 <p>I didn't get there in one jump. First I used Evil-mode, which is Vim inside Emacs. It's an excellent extension, but some packages didn't work well with it, and I still had to know the native Emacs keys. So one day I dropped it and learned plain Emacs. It has its own price, and you pay it with your pinkie, because Ctrl is everywhere. I remapped the left Alt to Ctrl, and now my thumb does this job.</p>
 <p>Would I go back to modes? No way. I still open Vim from time to time, but only when I really have to.</p>
