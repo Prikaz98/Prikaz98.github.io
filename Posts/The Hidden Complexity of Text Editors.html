@@ -65,6 +65,7 @@
     <link rel="stylesheet" href="../reading.css">
     <link rel="stylesheet" href="editor-demos.css">
     <script src="editor-demos.js" defer></script>
+    <script src="pieces.js" defer></script>
     <script src="rope.js" defer></script>
     <script src="acme-chords.js" defer></script>
   </head>
@@ -134,6 +135,29 @@ world</textarea>
 </section>
 <p><b>Piece table.</b> The original text is never touched. Everything you type goes to the end of a second buffer, and a list of pieces says how to put the document together.</p>
 <img class="storage" src="text-storage/pieces.svg" width="700" height="342" alt="Take 5 characters from original offset 0, then ! from add offset 0, then 6 characters from original offset 5." loading="lazy">
+<section class="demo" id="piece-demo" hidden>
+  <strong>Where did that character come from?</strong>
+  <label for="piece-text">Type ! after hello. Delete it and watch the add buffer. Then try Undo.</label>
+  <textarea id="piece-text" rows="2" maxlength="48" spellcheck="false" autocapitalize="off">hello
+world</textarea>
+  <div class="controls">
+    <button type="button">Undo</button>
+    <button type="button">Redo</button>
+    <button type="button">Reset</button>
+  </div>
+  <div class="piece-data">
+    <div>Original · read-only</div>
+    <div class="buffer original"></div>
+    <div>Add · append-only</div>
+    <div class="buffer added"></div>
+    <table aria-label="Pieces in document order">
+      <thead><tr><th>Buffer</th><th>Start</th><th>Length</th><th>Text</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <output for="piece-text"></output>
+  <small>Place the cursor before a character to find its source. Offsets start at zero. ↵ marks a newline and · marks a space. Try up to 48 ASCII characters.</small>
+</section>
 <p><b>Rope.</b> A tree with small chunks of text in the leaves. The nodes above keep totals, such as the number of characters and line breaks, so the editor can find any position without reading everything.</p>
 <img class="storage" src="text-storage/rope.svg" width="700" height="260" alt="The left leaf contains hello! and a newline. The right leaf contains world. Together they hold 12 characters and one line break." loading="lazy">
 <section class="demo" id="rope-demo" hidden>
