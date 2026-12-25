@@ -24,6 +24,17 @@
       pre { font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; font-size: 15px;
             font-weight: 400; line-height: 1.4; background: #282828; color: #ebdbb2;
             margin: 1.2em 0; padding: 16px 20px; border-radius: 4px; }
+      @media screen {
+        pre .form { color: #fe8019; }
+        pre .command-name, pre .definition { color: #83a598; }
+        pre .literal { color: #b8bb26; }
+        pre .constant { color: #d3869b; }
+        pre .remark { color: #fabd2f; }
+        pre .type { color: #fb4934; }
+        pre .variable { color: #8ec07c; }
+        pre .operator { color: #fe8019; }
+        pre .punctuation { color: #fabd2f; }
+      }
       .table { overflow-x: auto; margin: 1.2em 0; }
       table { border-collapse: collapse; width: 100%; font-size: .88em; line-height: 1.4; }
       th, td { text-align: left; vertical-align: top; padding: .5em .8em .5em 0; border-bottom: 1px solid #d5c4a1; }
@@ -55,6 +66,7 @@
     <link rel="stylesheet" href="editor-demos.css">
     <script src="editor-demos.js" defer></script>
     <script src="rope.js" defer></script>
+    <script src="acme-chords.js" defer></script>
   </head>
   <body>
     <div class="content" id="note">
@@ -87,7 +99,7 @@
 <li><a href="#syntax-highlighting">Syntax Highlighting</a></li>
 <li><a href="#every-editor-times-every-language">Every Editor Times Every Language</a></li>
 </ul></li>
-<li><a href="#my-favorite-editor-features">My Favorite Editor Features</a>
+<li><a href="#my-favorite-editor-features">An Underrated Feature</a>
 <ul>
 <li><a href="#virtual-indentation-in-4coder">Virtual Indentation in 4coder</a></li>
 </ul></li>
@@ -101,7 +113,7 @@
 <p>What can be simpler than storing text? It's just a sequence of characters. That's what I thought when I started writing my own toy editor, <a href="https://github.com/Prikaz98/smacs">smacs</a>.</p>
 <p>My first idea looked absolutely logical: text is a two-dimensional array. The first index is the line number, so I can jump to any line and change only that line.</p>
 <img class="storage" src="text-storage/lines.svg" width="700" height="223" alt="Two arrays store hello and world separately. Each cell holds one ASCII character." loading="lazy">
-<p>Jumping to a line was easy. Everything else was not. Inserting and deleting meant moving arrays around all the time, and pressing Enter in the middle of a line meant splitting one array into two. I gave up on it quite quickly and took the most boring option: one flat array, plus the start and end of every line.</p>
+<p>Jumping to a line was easy. Everything else was not. Inserting and deleting meant moving arrays around all the time, and pressing Enter in the middle of a line meant splitting one array into two. I gave up on it pretty quickly and tried a different approach. I used one flat array, plus the start and end of every line.</p>
 <img class="storage" src="text-storage/flat.svg" width="700" height="190" alt="One array holds hello, a newline at offset 5, and world. The line ranges exclude the end offset." loading="lazy">
 <p>It's simple, and it works. But simple is not free. After every edit, smacs scans the whole file again to find the lines. For a small C file, who cares? For a huge log, that's a lot of work for one typed character.</p>
 <p>So what do real editors do? Let's take the same text and type <code>!</code> after <code>hello</code>.</p>
@@ -170,16 +182,16 @@ world</textarea>
 <p>In the previous section I cheated a little. Every cell in my diagrams was one character and one byte at the same time. With ASCII that's true, and life is great: to move the cursor right, add one; to delete a character, remove one byte.</p>
 <p>But I write in Russian too, and I do it in my own editor. Without UTF-8 it would be useless for me, so I had to add it.</p>
 <p>In UTF-8, characters have different sizes:</p>
-<img class="storage" src="text-storage/utf8.svg" width="700" height="240" alt="In UTF-8, h takes one byte, Cyrillic п takes two, and the facepalm emoji takes four." loading="lazy">
+<img class="storage" src="text-storage/utf8.svg" width="700" height="240" alt="In UTF-8, h takes one byte, Cyrillic п takes two, and the juggling emoji takes four." loading="lazy">
 <p>The first byte tells you how long the character is. All the other bytes have a special mark that says "I'm not the beginning". So moving forward is easy: read the first byte and jump. Moving backward is less fun. When you press Backspace, you are standing after the last byte, and you have to walk back until you find the first one.</p>
 <p>Sounds like a small change, right? When I started adding it, everything broke at once. Even moving the cursor from one character to the next. I had to rewrite the lion's share of the editing functions, because all of them silently believed that a character is a byte.</p>
 <p>And some of them still do. While working on this article, I found out that smacs remembers the cursor column in bytes. Put the cursor after the third letter of <code>hello</code> and press Down:</p>
 <img class="storage" src="text-storage/cursor.svg" width="700" height="289" alt="Byte offset 3 falls after hel in hello but between D1 and 80 in the Cyrillic letter р in привет." loading="lazy">
 <p>The cursor lands inside a letter. At least I'm in good company. Linus Torvalds <a href="https://github.com/torvalds/uemacs/commit/ddd45db">fixed the same bug</a> in uemacs in 2012. As he wrote in the commit message, the right columns are better than "moving randomly left and right when you move up and down".</p>
 <p>UTF-8 is not the end of the story either. Old files come in old encodings, and sometimes there is no way to tell which one. Latin-1 and Latin-2 use the same bytes for different letters, so Emacs has <a href="https://github.com/emacs-mirror/emacs/blob/master/doc/emacs/mule.texi">a priority list</a> and simply takes the first encoding that fits. And if you want to support LSP, the protocol for language servers (more about it later), say hello to UTF-16: by default, <a href="https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/">it</a> counts positions inside a line in UTF-16 units, even if both your editor and your file use UTF-8.</p>
-<p>OK, let's say you did all of that. Now delete this: 🤦🏼‍♂️</p>
+<p>OK, let's say you did all of that. Now delete this: 🤹🏼‍♂️</p>
 <p>For you it's one character. For Unicode it's five code points, 17 bytes in total:</p>
-<img class="storage" src="text-storage/cluster.svg" width="700" height="393" alt="One emoji combines a facepalm, skin tone, zero width joiner, male sign and emoji variation selector. Total size is 17 UTF-8 bytes." loading="lazy">
+<img class="storage" src="text-storage/cluster.svg" width="700" height="393" alt="One emoji combines a juggler, skin tone, zero width joiner, male sign and emoji variation selector. Total size is 17 UTF-8 bytes." loading="lazy">
 <section class="demo" id="unicode-demo" hidden>
   <strong>How many times will you press Backspace?</strong>
   <label>Delete one <select><option>byte</option><option>code point</option><option>grapheme cluster</option></select></label>
@@ -208,7 +220,7 @@ world</textarea>
 <p>There is good news too: you only have to do it for the part of the text that the user is looking at. That's what text editors have in common with video games. If the player can't see the mountain behind their back, nobody draws it. A file can have a million lines, but only about fifty of them are on the screen.</p>
 <p>And we cut the text not only from the top and the bottom. Lines can be longer than the window, so there is one more question: is line wrapping on or off?</p>
 <img class="storage" src="text-storage/wrap.svg" width="700" height="258" alt="Without wrapping, ng line extends outside the window. With wrapping, it occupies a second row before end." loading="lazy">
-<p>If it's off, we also cut the text on the sides, and the editor has to remember how far it is scrolled to the right. If it's on, nothing is hidden on the side, but one line in memory becomes two or more rows on the screen. So a row is not a line anymore, and that's one more thing that doesn't match one to one. In smacs I took the easy way: wrapping is always on. It turned out to be not so easy: press Down on a wrapped line, and the cursor jumps to the next line of the file, not to the next row you see. I still haven't fixed it :D</p>
+<p>If it's off, we also cut the text on the sides, and the editor has to remember how far it is scrolled to the right. If it's on, nothing is hidden on the side, but one line in memory becomes two or more rows on the screen. So a row is not a line anymore, and that's one more thing that doesn't match one to one. In smacs I took the easy way: wrapping is always on. It turned out to be not so easy: press Down on a wrapped line, and the cursor jumps to the next line of the file, not to the next row you see. I still haven't fixed it.</p>
 <p>Now the way back. The user clicks somewhere, and all you get is <code>x</code> and <code>y</code>. No line, no byte, just a point in the window. This is where the second structure helps again: find the item under the mouse, and it already knows its place in the text.</p>
 <p>And what if there is nothing under the mouse? In smacs, I clicked to the right of <code>hi</code>, and look where the cursor went:</p>
 <img class="storage" src="text-storage/click.svg" width="700" height="225" alt="A click past hi places the cursor two rows too low, at the same column on the third line." loading="lazy">
@@ -228,7 +240,7 @@ world</textarea>
 <p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="ways-of-editing"><a class="anchor" href="#ways-of-editing">Ways of Editing</a></h2>
 <h3 id="with-and-without-modes"><a class="anchor" href="#with-and-without-modes">With and Without Modes</a></h3>
-<p>Up to this point, all the complexity was inside the editor. Now let's look at it from the other side of the screen. People have had very different ideas about how to make working with text better, and here you don't argue with a data structure anymore. You argue with other people :D</p>
+<p>Up to this point, all the complexity was inside the editor. Now let's look at it from the other side of the screen. People have had very different ideas about how to make working with text better, and here you don't argue with a data structure anymore. You argue with other people.</p>
 <p>My first love was Vim. Its approach to navigating text blew my mind. In normal mode, keys are not letters but a language: <code>d</code> is "delete", <code>w</code> is "word", so <code>dw</code> is "delete a word". When I got used to it, I installed Vim plugins everywhere: IntelliJ, DBeaver, even Chrome.</p>
 <p>It's easy to think that modes came first and the "normal" way of editing came later. In fact, both have roots in the same editor. It was called Bravo, it was made at Xerox PARC in the 1970s, and it had modes:</p>
 <img class="storage" src="text-storage/bravo.svg" width="700" height="323" alt="Bravo influenced both vi and Gypsy. Vim followed vi. Gypsy influenced the Mac and Windows." loading="lazy">
@@ -251,10 +263,9 @@ world</textarea>
   <div class="controls"><button>Next step</button><button>Reset</button></div>
   <output></output>
 </section>
-<p>I think Helix got it right: first you see the target, then you act on it. But I like it even more without modes, when I'm in a constant loop with the editor: change it here, and here, and here, and see every step. That's how <a href="https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html">multiple cursors</a> work in Sublime Text, and that's how <code>query-replace</code> works in Emacs.</p>
-<p>I didn't get there in one jump. First I used Evil-mode, which is Vim inside Emacs. It's an excellent extension, but some packages didn't work well with it, and I still had to know the native Emacs keys. So one day I dropped it and learned plain Emacs. It has its own price, and you pay it with your pinkie, because Ctrl is everywhere. I remapped the left Alt to Ctrl, and now my thumb does this job.</p>
-<p>Would I go back to modes? No way. I still open Vim from time to time, but only when I really have to.</p>
-<p>And you know who would understand me? Bill Joy. In that same 1984 interview, he named two good things about Emacs, its programmability and its modelessness, and added: "Those are two ideas which never occurred to me."</p>
+<p>What I find interesting is that modes and visual feedback are two independent design decisions. Helix has both. <a href="https://www.sublimetext.com/docs/multiple_selection_with_the_keyboard.html">Sublime Text</a> gives you visual feedback without modes. And Vim, with its visual mode, can do both too.</p>
+<p>Personally, I ended up using plain Emacs after years of Vim and Evil-mode. But I still think that Vim's idea of editing text as a language is one of the most beautiful ideas in text editor design.</p>
+<p>In that same 1984 interview, Bill Joy named two good things about Emacs, its programmability and its modelessness, and added: "Those are two ideas which never occurred to me."</p>
 <h3 id="mouse-oriented"><a class="anchor" href="#mouse-oriented">Mouse Oriented</a></h3>
 <p>So far we have been dancing around the keyboard. But there is one find I can't walk past, because it shows how different a text editor can be.</p>
 <p>You open <a href="https://en.wikipedia.org/wiki/Acme_%28text_editor%29">acme</a>, and there is almost nothing there. Yellow windows with blue bars, and text. No icons, no pop-up menus, no colorful syntax. Rob Pike wrote it for the Plan 9 operating system in the early 1990s, and you drive it with the mouse:</p>
@@ -266,6 +277,50 @@ world</textarea>
 <tr><td>Right</td><td>opens it or searches for it</td></tr>
 </tbody></table></div>
 <p>The keyboard is only for typing. You don't even need it to cut and paste. Select the text with the left button and, without releasing it, click the middle one: the text is cut. Click the right one: it's pasted back.</p>
+<section class="demo" id="acme-demo" hidden>
+  <strong>Mouse chords in acme</strong>
+  <label>Action
+    <select>
+      <option>Copy text</option>
+      <option>Cancel a paste</option>
+      <option>Cancel a command</option>
+      <option>Cancel a search</option>
+    </select>
+  </label>
+  <div class="acme-stage">
+    <svg viewBox="0 0 144 153" width="144" height="153" aria-hidden="true">
+      <rect x="9" y="5" width="126" height="142" rx="54" fill="#504945" stroke="#a89984" stroke-width="2"/>
+      <g stroke="#282828" stroke-width="3">
+        <path d="M9 75V59Q9 14 51 7V75Z"/>
+        <path d="M51 7Q72 3 93 7V75H51Z"/>
+        <path d="M93 7Q135 14 135 59V75H93Z"/>
+      </g>
+      <g text-anchor="middle" font-size="19" font-family="monospace" font-weight="bold">
+        <text x="31" y="54">L</text><text x="72" y="54">M</text><text x="113" y="54">R</text>
+      </g>
+      <text x="72" y="112" text-anchor="middle" fill="#fbf1c7" font-size="16">Mouse</text>
+    </svg>
+    <div class="acme-window">
+      <div>+Demo　Cut　Paste</div>
+      <div class="acme-body"><span></span></div>
+      <div>Clipboard <b></b></div>
+    </div>
+  </div>
+  <small>Green buttons stay down. Follow the steps with the controls below.</small>
+  <div class="controls">
+    <button type="button">Play</button>
+    <button type="button">Back</button>
+    <button type="button">Next</button>
+    <button type="button">Reset</button>
+  </div>
+  <output></output>
+</section>
+<details class="acme-reference">
+  <summary>Mouse chord reference</summary>
+  <img src="acme-mouse-chords.png" width="395" height="492" loading="lazy"
+       alt="Hold left and click middle then right to copy. Reverse the clicks to cancel a paste. Press middle and right together to cancel execution or search.">
+  <small>Diagram from <a href="http://acme.cat-v.org/_imgs/acme-mouse-chords.png">acme.cat-v.org</a></small>
+</details>
 <p>The strangest thing here is the middle button. In acme, any text anywhere can be a command. The words <code>Cut</code> and <code>Paste</code> at the top of a window look like a menu, but they are just words. Pike has a lovely example: type <code>Cut</code> anywhere, select it, execute it, and watch it disappear. The word has cut itself out.</p>
 <p>If acme doesn't know the word, it runs a program with that name. Type <code>make</code> next to your code, middle-click it, and the output comes to another window as plain text. There is a compiler error like <code>main.c:112</code>? Right-click it, and you are on that line.</p>
 <p>That's why acme doesn't need plugins in the usual sense. It shows its windows to other programs as files, so an "extension" is just a small program that reads and writes them, in any language you like. Even LSP support, <a href="https://github.com/9fans/acme-lsp">acme-lsp</a>, is a separate program. It's the Unix philosophy taken seriously: the editor doesn't try to replace the operating system, it gives you a comfortable place to work with it. And there is no visual noise at all.</p>
@@ -285,7 +340,20 @@ world</textarea>
 <p>The creator of an application doesn't always know how exactly people will use it. With a text editor it's even harder, because everybody works with text in their own way. Some editors accept this and give you the freedom to finish the job yourself. That makes extensibility one more important aspect of a text editor, and one more source of complexity: now you have to design not only the editor, but also the ways to change it.</p>
 <p>Emacs and <a href="https://github.com/lem-project/lem">Lem</a> give you the most freedom. Both have a Lisp inside, Emacs Lisp in one and Common Lisp in the other, and you use it to change how the editor behaves while it's running. You write a function, evaluate it, and it's already a part of the editor. No project, no build, no restart.</p>
 <p>But somebody has to build this freedom first. Emacs has its own dialect of Lisp, Emacs Lisp, and Vim has its own Vim script. To let people change the editor, their creators had to make a whole programming language, and that's not a trivial task either. And it doesn't end with the first version: Vim later got <a href="https://vimhelp.org/vim9.txt.html">Vim9 script</a>, mostly to make it faster.</p>
-<p>Most of such code is only for me: an almost hardcoded sequence of steps that doesn't have to work on any other machine. But sometimes a personal thing turns out to be useful for others. I needed to send gRPC requests from a plain text file, so I started <a href="https://github.com/Prikaz98/grpclient.el">grpclient.el</a>. Then I put it in open source, and now it's on MELPA and has a second author.</p>
+<p>Let's say I keep typing <code>TODO: </code> in my notes. How much code does it take to turn that into an editor command? Put the cursor on the first letter of <code>buy milk</code> and try these three versions.</p>
+<p><b>Emacs Lisp</b> · <code>M-x insert-todo</code></p>
+<pre>(<span class="form">defun</span> <span class="command-name">insert-todo</span> ()
+  (<span class="form">interactive</span>)
+  (insert <span class="literal">"TODO: "</span>))</pre>
+<p><b>Vim script</b> · <code>:InsertTodo</code></p>
+<pre><span class="form">command!</span> <span class="command-name">InsertTodo</span> <span class="form">execute</span> <span class="literal">"normal! iTODO: "</span></pre>
+<p><b>Common Lisp (Lem)</b> · <code>M-x insert-todo</code></p>
+<pre>(<span class="form">in-package</span> <span class="literal">:lem</span>)
+
+(<span class="form">define-command</span> <span class="command-name">insert-todo</span> () ()
+  (insert-string (current-point) <span class="literal">"TODO: "</span>))</pre>
+<p>All three give me <code>TODO: buy milk</code>. In Emacs, <code>(interactive)</code> makes the function available as a command. Vim lets me replay the keys I would type by hand. In Lem, <a href="https://lem-project.github.io/usage/configuration/"><code>define-command</code></a> takes care of registering the command.</p>
+<p>Most of such code is only for me: an almost hardcoded sequence of steps that doesn't have to work on any other machine. But sometimes a personal thing turns out to be useful for others. I wanted to organize my gRPC requests in a simple plain-text format, so I started <a href="https://github.com/Prikaz98/grpclient.el">grpclient.el</a>. Then I put it in open source, and now it's on MELPA and has a second author.</p>
 <p>This freedom has a price. If you can change everything, you can break everything, and so can any package you install. Even <a href="https://github.com/emacs-mirror/emacs/blob/master/doc/lispref/functions.texi">the Emacs manual</a> warns that changing somebody else's function "can be a source of bugs".</p>
 <p>Modern editors made another choice. A VS Code extension runs in a separate process and talks to the editor through an API. In its <code>package.json</code> it declares what it adds and when it should wake up, and it has <a href="https://code.visualstudio.com/api/extension-capabilities/overview">no access to the interface itself</a>. Zed compiles extensions <a href="https://zed.dev/blog/zed-decoded-extensions">from Rust to WebAssembly</a> and runs them in a sandbox, and you can <a href="https://zed.dev/docs/extensions/capabilities">limit what they are allowed to do</a>. It's a reasonable protection: a bad extension shouldn't ruin your editor.</p>
 <p>But then even a small personal thing becomes a project with a manifest. You can still do it, it's just a longer way from "I wish" to "it works", and I think many people never start. Maybe that's what users of the popular editors are missing today, and they don't even know it.</p>
@@ -293,16 +361,39 @@ world</textarea>
 <p class="back"><a href="#contents">↑ Back to contents</a></p>
 <h2 id="coding"><a class="anchor" href="#coding">Coding</a></h2>
 <h3 id="syntax-highlighting"><a class="anchor" href="#syntax-highlighting">Syntax Highlighting</a></h3>
-<p>Why do we color code at all? Because code is dense, and the eye needs something to hold on to. A color tells you what you are looking at before you read it: this is a comment, this is a string, and here is a string that somebody forgot to close. You find things faster, and you get lost less often in a big file.</p>
-<p>But it's easy to kill all this usefulness with too much of it. Give every kind of word its own bright color, and you stop noticing any of them, so all that is left is visual noise. As Nikita Prokopov writes in <a href="https://tonsky.me/blog/syntax-highlighting/">his great article</a>, "If everything is highlighted, nothing is highlighted." I agree with him: there should be so few colors that you can remember what each of them means. His own theme has only four.</p>
-<p>But somebody has to choose those colors, and not everybody can or wants to do that. I think that's why some people just <a href="https://dev.to/huytd/turning-off-the-syntax-highlighter-8af">turn the highlighting off</a>. In acme there is nothing to turn off: the missing feature is the feature. In 2012 Rob Pike <a href="https://groups.google.com/g/golang-nuts/c/hJHCAaiL0so">put it</a> in his own style: "Syntax highlighting is juvenile. When I was a child, I was taught arithmetic using colored rods. I grew up and today I use monochromatic numerals." Somebody in the same thread replied that clicking mouse buttons together is juvenile too: "I grew up and today I use Emacs" :D</p>
-<p>In smacs I stopped somewhere in the middle. Only comments, strings, numbers and <code>true</code>/<code>false</code> have a color, and for me that's enough.</p>
-<p>Even this little is harder than it looks. To color the text, you have to understand it, and I didn't want to go through the whole file every time the screen is redrawn. So smacs looks only at the part you see on the screen. And what if a long comment starts above the screen?</p>
+<p>How hard can it be to color some text? Find the keywords, make them orange, find the strings, make them green, and we are done.</p>
+<p>But before you can color something, you have to know what it is. And it turns out that understanding code is not a trivial task.</p>
+<p>In smacs I started with something very simple. I didn't want to go through the whole file every time the screen was redrawn, so I decided to tokenize only the visible part of the text. And what if a long comment starts above the screen?</p>
 <img class="storage" src="text-storage/comment.svg" width="700" height="286" alt="The opening comment marker is above the visible area. The highlighter misses it and treats the comment as code." loading="lazy">
 <p>Not a very good solution, but it will do for a home project. You can draw only the visible part of a file, but you can't understand only the visible part.</p>
-<p>Serious editors have the same problem, just on another level. For decades most of them have colored code with regular expressions. It's simple, and it works most of the time, but a regular expression doesn't understand your code, it only guesses. Sublime Text, for example, will always try to highlight something, but its idea of the code and the real code are not always the same. Then somebody has to sit down and fix it. The last time I ran into this was with Clojure: the default highlighting was simply wrong, and I fixed it by installing <a href="https://github.com/tonsky/Clojure-Sublimed">Clojure Sublimed</a>, a plugin with its own syntax, made by Prokopov again.</p>
-<p>You can go the other way and really parse the code. But parsing a whole file after every key press takes time, so many IDEs waited until you stopped typing, and the colors came late. <a href="https://github.blog/news-insights/product-news/atoms-new-parsing-system/">Tree-sitter</a> wasn't made for fun, it was made to solve exactly these problems. It appeared in Atom, and now Zed uses it too. It builds a syntax tree of your code and, when you change something, updates the tree instead of parsing everything from scratch. And it has to survive broken code, because code is broken most of the time you are writing it.</p>
-<p>So telling what is what in a programming language is a hard problem, and often it can't be solved head-on, as people tried to do with regular expressions.</p>
+<p>For decades, text editors have used regular expressions and a set of rules to recognize different parts of the code. It works surprisingly well, especially considering how little the editor has to know about the language.</p>
+<p>But sometimes the editor's idea of your code and the compiler's idea of your code are two different things. The last time I ran into this was with Clojure in Sublime Text. The default highlighting was simply wrong, and I fixed it by installing <a href="https://github.com/tonsky/Clojure-Sublimed">Clojure Sublimed</a>, a plugin with its own syntax definition.</p>
+<p>You can go further and actually parse the code. But parsing a whole file after every keystroke is expensive. And there is another interesting problem: most of the time you are writing code, the code is broken. You haven't closed a bracket yet, finished a string or written the rest of a function.</p>
+<p><a href="https://github.blog/news-insights/product-news/atoms-new-parsing-system/">Tree-sitter</a> was designed with these problems in mind. It builds a syntax tree, updates the affected parts of it as you edit the text, and can still produce a useful tree when the code contains syntax errors. It was first used in Atom, and today you can find it in editors like Neovim, Emacs, Helix and Zed.</p>
+<p>So, let's say we have tokenized our code, built a syntax tree, and now we know what almost everything is.</p>
+<p>What should we actually color?</p>
+<p>This is where another interesting discussion begins. Just because we can distinguish forty different kinds of tokens doesn't mean we need forty different colors.</p>
+<p>As Nikita Prokopov writes in <a href="https://tonsky.me/blog/syntax-highlighting/">his great article</a>, "If everything is highlighted, nothing is highlighted."</p>
+<p><b>A color for every token type</b></p>
+<pre><span class="form">const</span> <span class="type">char</span> <span class="operator">*</span><span class="definition">example_host</span><span class="punctuation">(</span><span class="type">void</span><span class="punctuation">) {</span>
+    <span class="form">enum</span> <span class="punctuation">{</span> <span class="constant">SLASH_COUNT</span> <span class="operator">=</span> <span class="constant">2</span> <span class="punctuation">};</span>
+    <span class="form">const</span> <span class="type">char</span> <span class="operator">*</span><span class="variable">url</span> <span class="operator">=</span> <span class="literal">"https://example.org"</span><span class="punctuation">;</span>
+    <span class="remark">// Skip the protocol.</span>
+    <span class="form">return</span> <span class="command-name">strstr</span><span class="punctuation">(</span><span class="variable">url</span><span class="punctuation">,</span> <span class="literal">"//"</span><span class="punctuation">)</span> <span class="operator">+</span> <span class="constant">SLASH_COUNT</span><span class="punctuation">;</span>
+<span class="punctuation">}</span></pre>
+<p><b>Four colors for strings, constants, comments and top-level definitions</b></p>
+<pre>const char *<span class="definition">example_host</span>(void) {
+    enum { <span class="constant">SLASH_COUNT</span> = <span class="constant">2</span> };
+    const char *url = <span class="literal">"https://example.org"</span>;
+    <span class="remark">// Skip the protocol.</span>
+    return strstr(url, <span class="literal">"//"</span>) + <span class="constant">SLASH_COUNT</span>;
+}</pre>
+<p>I like the idea that there should be so few colors that you can remember what each of them means. If I see something green, I know it's a string without even reading it.</p>
+<p>Some people go even further and <a href="https://dev.to/huytd/turning-off-the-syntax-highlighter-8af">turn syntax highlighting off</a> completely. In acme there is nothing to turn off: the missing feature is the feature.</p>
+<p>In 2012 Rob Pike <a href="https://groups.google.com/g/golang-nuts/c/hJHCAaiL0so">put it</a> in his own style:</p>
+<blockquote><p>Syntax highlighting is juvenile. When I was a child, I was taught arithmetic using colored rods. I grew up and today I use monochromatic numerals.</p></blockquote>
+<p>Somebody in the same thread replied that clicking mouse buttons together is juvenile too: "I grew up and today I use Emacs."</p>
+<p>In smacs I stopped somewhere in the middle. Only comments, strings, numbers and <code>true</code>/<code>false</code> have a color, and for me that's enough.</p>
 <h3 id="every-editor-times-every-language"><a class="anchor" href="#every-editor-times-every-language">Every Editor Times Every Language</a></h3>
 <p>Everything above is still about text. But a programmer expects the editor to know the language too: go to a definition, find all usages, rename a function everywhere, suggest the right method, even color the code better. For that, something has to understand the whole project, not just the open file.</p>
 <p>For a long time the answer was a special program for a special language. You write Java and you want all of this? Download Eclipse. The editor and the knowledge about the language came in one box, and it worked well. But then the language chooses the editor for you. And if you wanted the same things in your favorite editor, you ran into a multiplication: a lot of editors times a lot of languages, and every pair needed its own support.</p>
@@ -314,8 +405,7 @@ world</textarea>
 <p>And what does the editor have to do? Start the server as a separate process and agree with it on what both of them can do. Tell it about every change, because while a file is open, the truth is in the editor and not on the disk. Turn a key press into a question, and turn the answer into something you can see: a jump, a list, a red line under the code. The editor still knows nothing about the language. It only knows how to ask.</p>
 
 <p class="back"><a href="#contents">↑ Back to contents</a></p>
-<h2 id="my-favorite-editor-features"><a class="anchor" href="#my-favorite-editor-features">My Favorite Editor Features</a></h2>
-<p>Some features don't fit into any chapter, I just like them.</p>
+<h2 id="my-favorite-editor-features"><a class="anchor" href="#my-favorite-editor-features">An Underrated Feature</a></h2>
 <h3 id="virtual-indentation-in-4coder"><a class="anchor" href="#virtual-indentation-in-4coder">Virtual Indentation in 4coder</a></h3>
 <p>How wide should one level of indentation be? <a href="https://docs.kernel.org/process/coding-style.html">The coding style</a> of Linus Torvalds' Linux kernel says 8 characters, and compares people who want 4 or 2 with those who try "to define the value of PI to be 3". Ryan Fleury, who works on the RAD Debugger, <a href="https://www.twitch.tv/ryanfleury/about">says</a> he really uses 1 space. Both of them write serious C code, and both of them are sure.</p>
 <p>You can't win this argument. But why do we have it at all? Because spaces are stored in the file, so everybody who opens it has to look at the taste of its author.</p>
@@ -346,7 +436,7 @@ world</textarea>
 <p>And the hardest part is not the big things, it's the small ones. Delete a word. Type over a selection. Click somewhere and get the cursor exactly where you expected it. We are so used to all of this that we notice it only when it doesn't work. And nothing here lives on its own. I added UTF-8, and most of my editing functions had to be rewritten.</p>
 <p>Larry Tesler, one of the authors of the modeless Gypsy, has <a href="https://interactions.acm.org/archive/view/july-august-2012/a-personal-history-of-modeless-text-editing-and-cut-copy-paste">a law</a> about complexity: "Every system has an irreducible amount of complexity; the only question is, who is going to have to deal with it?" I think this whole article is about that question. A smart data structure can deal with it, or a language server, or the user who writes their own extension. But somebody always has to.</p>
 <p>That's why I don't believe in one right way to build an editor. Most people didn't follow acme, and most editors still store indentation in the file. But the ideas from these roads didn't disappear. Sam was split between two machines in 1987, and today we call it remote development. So it's worth looking at the strange editors too, maybe you will find something there that everybody will use in twenty years.</p>
-<p>To write a proper modern text editor, you have to work a lot. I haven't written one yet. But next time your editor puts the cursor in the right place, remember that somebody had to think about it :D</p>
+<p>To write a proper modern text editor, you have to work a lot. I haven't written one yet. But next time your editor puts the cursor in the right place, remember that somebody had to think about it.</p>
 
 <p class="back"><a href="#contents">↑ Back to contents</a></p>
 <a href="../index.html#posts">← All posts</a>

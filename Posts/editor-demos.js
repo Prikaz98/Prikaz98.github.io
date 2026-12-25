@@ -56,7 +56,7 @@ function gapDemo(panel) {
 function unicodeDemo(panel) {
   const unit = panel.querySelector('select');
   const [erase, reset] = panel.querySelectorAll('button');
-  const bytes = new TextEncoder().encode('🤦🏼‍♂️');
+  const bytes = new TextEncoder().encode('🤹🏼‍♂️');
   const decoder = new TextDecoder('utf-8', { fatal: true });
   const hex = n => n.toString(16).toUpperCase();
   let length, presses;
